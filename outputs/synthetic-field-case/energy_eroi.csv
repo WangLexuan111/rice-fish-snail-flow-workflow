@@ -1,0 +1,7 @@
+"mode","site","plot_id","season","period_start","period_end","boundary","input_MJ_per_ha","gross_output_MJ_per_ha","internal_MJ_per_ha","measured_loss_MJ_per_ha","net_energy_MJ_per_ha","eroi_gross"
+"rice-fish","SYNTHETIC_DEMO_SITE","RF1","synthetic_2026","2026-05-01","2026-09-30","plot",13100,114500,0,0,101400,8.74045801526718
+"rice-fish","SYNTHETIC_DEMO_SITE","RF2","synthetic_2026","2026-05-01","2026-09-30","plot",13520,117300,0,0,103780,8.67603550295858
+"rice-fish","SYNTHETIC_DEMO_SITE","RF3","synthetic_2026","2026-05-01","2026-09-30","plot",12900,115200,0,0,102300,8.93023255813953
+"rice-snail","SYNTHETIC_DEMO_SITE","RS1","synthetic_2026","2026-05-01","2026-09-30","plot",11450,107800,0,0,96350,9.41484716157205
+"rice-snail","SYNTHETIC_DEMO_SITE","RS2","synthetic_2026","2026-05-01","2026-09-30","plot",11690,110000,0,0,98310,9.40975192472198
+"rice-snail","SYNTHETIC_DEMO_SITE","RS3","synthetic_2026","2026-05-01","2026-09-30","plot",11260,107950,0,0,96690,9.58703374777975

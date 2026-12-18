@@ -15,6 +15,8 @@
 
 为避免只有“缺少项目数据”的空结论，另建立一个显式标注的“文献移植可执行案例项目”：将 1 条 TR 氮管理输入和 28 条 gher 能量分项写入标准工作流输入并实际运行。案例得到可复算的能量流结论与物质平衡未闭合结论；它们不是用户田块实测结论。
 
+按用户进一步要求，另生成并上传一个完全合成、可复现的虚拟田块试验：稻鱼与稻螺各 3 个 0.1-ha 小区，包含 120 条 N/P 物质流与 48 条能量流。它用于演示项目字段、平衡、探索性统计、EROI 和网页，不具有任何田间证据效力。
+
 ## 1. 数据盘点与边界
 
 初始目录只有空的 `outputs/` 和 `work/`。随后递归检查当前工作区，并在 `C:/Users/wlx13/Documents/Codex` 中检索 CSV、TSV、XLSX、XLS、RDS、RData、BIOM 和 TXT；仅发现另一项目的无关 `a.txt`，已排除。机器可读盘点见 `data/project_status.json`。
@@ -131,6 +133,17 @@ Zhou et al. (2022) 中成螺与幼螺肠道 `Aeromonas` 报道为 27.7% 与 30.8
 
 案例结论、标准输入和脚本输出分别保存在 `docs/data/case_analysis.json`、`data/case_projects/literature_transplant/` 与 `outputs/literature-transplant-case/`。
 
+### 3.7 合成演示田块
+
+`scripts/generate_synthetic_field.mjs` 生成 6 个虚拟小区（rice-fish、rice-snail 各 3 个，每区 0.1 ha）、120 条物质流与 48 条能量流。标准 `analyze_flows.R` 实际运行后进行演示性比较：
+
+- N 会计残差：合成稻鱼均值 73.5±3.1 kg N ha⁻¹，稻螺 49.8±1.7，差值 23.8；探索性 Wilcoxon 正态近似 p=0.081；
+- P 会计残差：合成稻鱼 13.0±0.7 kg P ha⁻¹，稻螺 6.8±0.2，差值 6.2，p=0.081；
+- 毛 EROI：合成稻螺 9.47±0.10，高于稻鱼 8.78±0.13；
+- 净能量：合成稻鱼 102,493±1,194 MJ ha⁻¹，高于稻螺 97,117±1,071。效率与绝对净能量给出不同排序。
+
+这些差异是生成器预设的结果，且 Wilcoxon 因每组 n=3 只作探索性展示。它们不能证明真实稻鱼或稻螺效果，不能用于生产建议或政策结论。页面用斜纹背景、`SYNTHETIC` 标签、独立警示区和专门结论说明分隔该数据集。
+
 ## 4. 文献证据综述
 
 完整 34 条注释与 DOI 见 `data/literature.json`、`data/literature.csv` 和交互网页。核心判断如下。
@@ -191,6 +204,7 @@ Zhou et al. (2022) 中成螺与幼螺肠道 `Aeromonas` 报道为 27.7% 与 30.8
 4. **方法层结论：先闭合或透明报告残差，再解释循环效率。** 内部循环、库存变化、产品输出和实测损失必须分开，统计单位必须是独立地块。
 5. **文献数据层结论：能量头条指标必须先审计，土壤均值只能作为关联证据。** 5 个报道能效比与同表输入/输出不一致；R-S-C 中 MBC 等均值差异显著于原文检验，但 n=3 且系统含小龙虾；稻鱼阈值与物种相关均为汇总层面的探索性证据。
 6. **可执行案例层结论：能量结论已有，物质平衡仍受限。** 文献移植 gher 案例毛 EROI 1.25、净能量 19,319.97 MJ ha⁻¹；只计可食产出时 EROI 0.86，说明边界敏感。TR 氮输入 150 kg N ha⁻¹ 只能得到未闭合残差，不能据此推断损失。
+7. **合成演示层结论：流程已产生可展示差异，但无经验效力。** 合成稻鱼 N/P 残差高于稻螺，稻螺 EROI 更高而稻鱼净能量更高；全部差异由生成器预设，页面和报告不得把这些数字写成真实田间发现。
 
 ## 7. 复现
 
@@ -205,6 +219,17 @@ Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
   --energy data/case_projects/literature_transplant/energy_records.csv `
   --out outputs/literature-transplant-case
 node scripts/summarize_literature_case.mjs
+```
+
+合成田块演示可重现：
+
+```powershell
+node scripts/generate_synthetic_field.mjs
+Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+  --flows data/case_projects/synthetic_field/flow_records.csv `
+  --energy data/case_projects/synthetic_field/energy_records.csv `
+  --out outputs/synthetic-field-case
+node scripts/summarize_synthetic_case.mjs
 ```
 
 执行证据保存在 `data/workflow_call_log.json`、`outputs/microeco-official/` 和 `docs/data/site_build.json`。网页源文件在 `docs/`，由 GitHub Pages 从 `main` 分支的 `/docs` 发布。

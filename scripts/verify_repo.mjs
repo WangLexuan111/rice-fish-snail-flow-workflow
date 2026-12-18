@@ -14,6 +14,7 @@ const micro = await readJson('docs/data/microeco_official.json');
 const status = await readJson('data/project_status.json');
 const litAnalysis = await readJson('docs/data/literature_analysis.json');
 const caseAnalysis = await readJson('docs/data/case_analysis.json');
+const syntheticAnalysis = await readJson('docs/data/synthetic_case_analysis.json');
 
 assert(literature.length === 34, `Expected 34 literature records, got ${literature.length}`);
 assert(siteLiterature.length === literature.length, 'Site literature count differs from source');
@@ -38,6 +39,11 @@ assert(caseAnalysis.material_case.status === 'partial_unclosed_balance', 'Case m
 const caseWhole = caseAnalysis.energy_case.entities.find((row) => row.entity === 'gher_whole');
 assert(Math.abs(caseWhole.gross_eroi - 1.24976481090176) < 1e-9, 'Case whole gross EROI changed');
 assert(caseAnalysis.energy_case.conclusions.length === 4, 'Case conclusion count changed');
+assert(syntheticAnalysis.meta.label === 'SYNTHETIC FIELD DEMONSTRATION', 'Synthetic label missing');
+assert(syntheticAnalysis.meta.warning.includes('synthetic'), 'Synthetic warning missing');
+assert(syntheticAnalysis.material_summary.length === 4, 'Synthetic material summary count changed');
+assert(syntheticAnalysis.energy_summary.length === 2, 'Synthetic energy summary count changed');
+assert(syntheticAnalysis.conclusions.length === 4, 'Synthetic conclusion count changed');
 
 for (const template of ['flow_records.csv', 'energy_records.csv', 'sample_table.csv', 'taxonomy_table.csv', 'otu_table.csv']) {
   const text = await fs.readFile(path.join(root, 'data', 'templates', template), 'utf8');

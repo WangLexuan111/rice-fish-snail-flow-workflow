@@ -15,6 +15,7 @@
     micro: null,
     litAnalysis: null,
     caseAnalysis: null,
+    syntheticAnalysis: null,
     caseTab: "energy",
     litTab: "energy",
     soilReference: "TR",
@@ -914,6 +915,112 @@
     });
   }
 
+  function updateSyntheticDynamics() {
+    const data = state.syntheticAnalysis;
+    const nComparison = data.material_comparisons.find((row) => row.substance === "N");
+    const pComparison = data.material_comparisons.find((row) => row.substance === "P");
+    const fishEnergy = data.energy_summary.find((row) => row.mode === "rice-fish");
+    const snailEnergy = data.energy_summary.find((row) => row.mode === "rice-snail");
+    $("#syntheticNdiff").textContent = Number(nComparison.mean_difference).toFixed(1);
+    $("#syntheticReadout").textContent =
+      `合成稻鱼模式的 N、P 残差分别比稻螺高 ${Number(nComparison.mean_difference).toFixed(1)} kg N ha⁻¹ 和 ${Number(pComparison.mean_difference).toFixed(1)} kg P ha⁻¹（n=3，探索性 Wilcoxon p=${Number(nComparison.p_value_wilcox_normal_approx).toFixed(3)}）。稻螺毛 EROI 较高（${snailEnergy.eroi_mean.toFixed(2)} vs ${fishEnergy.eroi_mean.toFixed(2)}），但稻鱼净能量较高（${fmt.format(fishEnergy.net_mean_MJ_per_ha)} vs ${fmt.format(snailEnergy.net_mean_MJ_per_ha)} MJ ha⁻¹）。以上差异均由生成器设定，不是田块发现。`;
+    const grid = $("#syntheticConclusionGrid");
+    clearElement(grid);
+    data.conclusions.forEach((row, index) => {
+      const card = create("article", `case-conclusion${index === data.conclusions.length - 1 ? " warning-conclusion" : ""}`);
+      card.appendChild(create("strong", "", row.id));
+      card.appendChild(create("p", "", row.statement));
+      card.appendChild(create("small", "", `证据边界：${row.scope}`));
+      grid.appendChild(card);
+    });
+    drawSyntheticMaterial();
+    drawSyntheticEnergy();
+  }
+
+  function drawSyntheticMaterial() {
+    const host = $("#syntheticMaterialChart");
+    const { svg, width, height } = chartFrame(host, 390);
+    const data = state.syntheticAnalysis;
+    const substances = ["N", "P"];
+    const modes = ["rice-fish", "rice-snail"];
+    const colors = ["var(--teal)", "var(--rust)"];
+    const margin = { left: 58, right: 20, top: 48, bottom: 54 };
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+    const maxValue = Math.max(...data.material_summary.map((row) => row.mean_residual + row.sd_residual));
+    const yScale = linearScale([0, maxValue * 1.12], [margin.top + innerHeight, margin.top]);
+    svg.appendChild(svgEl("title", { id: "chartTitle" }, "合成田块 N 和 P 会计残差均值与标准差"));
+    for (let i = 0; i <= 4; i += 1) {
+      const value = (maxValue * 1.12 * i) / 4;
+      const y = yScale(value);
+      svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: y, y2: y, class: "grid-line" }));
+      svg.appendChild(svgEl("text", { x: margin.left - 8, y: y + 4, "text-anchor": "end", class: "axis-label" }, fmt.format(value)));
+    }
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left, y1: margin.top, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: margin.top + innerHeight, y2: margin.top + innerHeight, class: "axis-line" }));
+    let legendX = margin.left;
+    modes.forEach((mode, index) => {
+      svg.appendChild(svgEl("rect", { x: legendX, y: 17, width: 11, height: 11, rx: 2, style: `fill:${colors[index]}` }));
+      svg.appendChild(svgEl("text", { x: legendX + 17, y: 27 }, mode));
+      legendX += 120;
+    });
+    const band = innerWidth / substances.length;
+    substances.forEach((substance, groupIndex) => {
+      const center = margin.left + band * (groupIndex + 0.5);
+      const barWidth = Math.min(48, band * 0.25);
+      modes.forEach((mode, modeIndex) => {
+        const row = data.material_summary.find((item) => item.mode === mode && item.substance === substance);
+        const value = Number(row.mean_residual);
+        const x = center + (modeIndex === 0 ? -barWidth - 2 : 2);
+        const y = yScale(value);
+        const bar = svgEl("rect", { x, y, width: barWidth, height: yScale(0) - y, rx: 3, style: `fill:${colors[modeIndex]}` });
+        bar.appendChild(svgEl("title", {}, `${substance} · ${mode} · ${value.toFixed(1)} ± ${Number(row.sd_residual).toFixed(1)} ${row.unit}`));
+        svg.appendChild(bar);
+        svg.appendChild(svgEl("line", { x1: x + barWidth / 2, x2: x + barWidth / 2, y1: y, y2: yScale(value + Number(row.sd_residual)), style: "stroke:var(--ink);stroke-width:1.2" }));
+        svg.appendChild(svgEl("line", { x1: x + barWidth * 0.35, x2: x + barWidth * 0.65, y1: yScale(value + Number(row.sd_residual)), y2: yScale(value + Number(row.sd_residual)), style: "stroke:var(--ink);stroke-width:1.2" }));
+        svg.appendChild(svgEl("text", { x: x + barWidth / 2, y: y - 12, "text-anchor": "middle", class: "axis-label" }, value.toFixed(1)));
+      });
+      svg.appendChild(svgEl("text", { x: center, y: margin.top + innerHeight + 25, "text-anchor": "middle" }, substance));
+    });
+  }
+
+  function drawSyntheticEnergy() {
+    const host = $("#syntheticEnergyChart");
+    const { svg, width, height } = chartFrame(host, 390);
+    const rows = state.syntheticAnalysis.energy_summary;
+    const margin = { left: 58, right: 24, top: 34, bottom: 58 };
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+    const maxValue = Math.max(...rows.map((row) => row.eroi_mean + row.eroi_sd));
+    const yScale = linearScale([0, maxValue * 1.14], [margin.top + innerHeight, margin.top]);
+    const band = innerWidth / rows.length;
+    const colors = ["var(--teal)", "var(--rust)"];
+    svg.appendChild(svgEl("title", { id: "chartTitle" }, "合成田块稻鱼与稻螺毛 EROI 均值与标准差"));
+    for (let i = 0; i <= 4; i += 1) {
+      const value = (maxValue * 1.14 * i) / 4;
+      const y = yScale(value);
+      svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: y, y2: y, class: "grid-line" }));
+      svg.appendChild(svgEl("text", { x: margin.left - 8, y: y + 4, "text-anchor": "end", class: "axis-label" }, fmt.format(value)));
+    }
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left, y1: margin.top, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: margin.top + innerHeight, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("text", { x: 16, y: margin.top + innerHeight / 2, transform: `rotate(-90 16 ${margin.top + innerHeight / 2})`, "text-anchor": "middle", class: "axis-label" }, "gross EROI"));
+    rows.forEach((row, index) => {
+      const center = margin.left + band * (index + 0.5);
+      const barWidth = Math.min(82, band * 0.42);
+      const value = Number(row.eroi_mean);
+      const y = yScale(value);
+      const bar = svgEl("rect", { x: center - barWidth / 2, y, width: barWidth, height: yScale(0) - y, rx: 4, style: `fill:${colors[index]}` });
+      bar.appendChild(svgEl("title", {}, `${row.mode} · EROI ${value.toFixed(2)} ± ${Number(row.eroi_sd).toFixed(2)}`));
+      svg.appendChild(bar);
+      const upper = yScale(value + Number(row.eroi_sd));
+      svg.appendChild(svgEl("line", { x1: center, x2: center, y1: y, y2: upper, style: "stroke:var(--ink);stroke-width:1.2" }));
+      svg.appendChild(svgEl("line", { x1: center - 9, x2: center + 9, y1: upper, y2: upper, style: "stroke:var(--ink);stroke-width:1.2" }));
+      svg.appendChild(svgEl("text", { x: center, y: y - 12, "text-anchor": "middle", class: "axis-label" }, value.toFixed(2)));
+      svg.appendChild(svgEl("text", { x: center, y: margin.top + innerHeight + 25, "text-anchor": "middle" }, row.mode));
+    });
+  }
+
   function activateCaseTab(tabName, focus = false) {
     state.caseTab = tabName;
     ["energy", "material"].forEach((name) => {
@@ -1049,9 +1156,11 @@
         if (state.litTab === "fish") drawFishScatter();
         if (state.caseTab === "energy") drawCaseEnergy();
         if (state.caseTab === "material") drawCaseMaterial();
+        drawSyntheticMaterial();
+        drawSyntheticEnergy();
       });
     });
-    ["#alphaChart", "#pcoaChart", "#networkChart", "#energyAuditChart", "#soilEffectChart", "#fishScatterChart", "#caseEnergyChart", "#caseMaterialChart"].forEach((selector) => observer.observe($(selector)));
+    ["#alphaChart", "#pcoaChart", "#networkChart", "#energyAuditChart", "#soilEffectChart", "#fishScatterChart", "#caseEnergyChart", "#caseMaterialChart", "#syntheticMaterialChart", "#syntheticEnergyChart"].forEach((selector) => observer.observe($(selector)));
   }
 
   function updateDynamics() {
@@ -1089,17 +1198,19 @@
       link.href = `${GITHUB_BASE}/${link.dataset.githubLink}`;
     });
     try {
-      const [literature, micro, projectStatus, litAnalysis, caseAnalysis] = await Promise.all([
+      const [literature, micro, projectStatus, litAnalysis, caseAnalysis, syntheticAnalysis] = await Promise.all([
         fetchJson("data/literature.json"),
         fetchJson("data/microeco_official.json"),
         fetchJson("data/project_status.json"),
         fetchJson("data/literature_analysis.json"),
-        fetchJson("data/case_analysis.json")
+        fetchJson("data/case_analysis.json"),
+        fetchJson("data/synthetic_case_analysis.json")
       ]);
       state.literature = literature;
       state.micro = micro;
       state.litAnalysis = litAnalysis;
       state.caseAnalysis = caseAnalysis;
+      state.syntheticAnalysis = syntheticAnalysis;
       $("#heroLiterature").textContent = `${literature.length} 条`;
       $("#heroLiteratureRows").textContent = `${litAnalysis.meta.rows} 条`;
       $("#litRowsStat").textContent = String(litAnalysis.meta.rows);
@@ -1111,7 +1222,7 @@
       $("#statMicrobiome").textContent = projectStatus.project_microbiome_tables_found ? "已发现" : "未发现";
       if (!projectStatus.project_raw_data_found) {
         $("#statusExplanation").textContent =
-          "工作区仍没有您的项目原始流量、能量或测序表。下方文献移植案例已用 1 条物质流与 28 条能量流记录实际运行标准工作流并形成结论，但不会冒充您的田间实测。";
+          "已按请求生成并上传可复现的合成演示田块：稻鱼与稻螺各 3 个重复小区，共 120 条物质流和 48 条能量流记录。它会产生演示性统计结论，但数据与页面均明确标注为合成、非真实试验。";
       }
 
       renderLiteratureCategories();
@@ -1127,6 +1238,7 @@
       updateDynamics();
       updateLiteratureDynamics();
       updateCaseDynamics();
+      updateSyntheticDynamics();
       setupTabs();
       setupLiteratureTabs();
       setupCaseTabs();

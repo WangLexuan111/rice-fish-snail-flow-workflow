@@ -18,6 +18,7 @@
     <nav aria-label="页面导航">
       <a href="#status">证据状态</a>
       <a href="#case-project">可执行案例</a>
+      <a href="#synthetic-field">合成田块</a>
       <a href="#design">系统边界</a>
       <a href="#data">数据接口</a>
       <a href="#literature-data">文献再分析</a>
@@ -47,6 +48,7 @@
         <dl class="compact-list">
           <div><dt>官方 microeco 示例</dt><dd id="heroMicroSamples">90 样本</dd></div>
           <div><dt>可执行案例记录</dt><dd id="heroCaseRows">29 条</dd></div>
+          <div><dt>合成田块记录</dt><dd>168 条</dd></div>
           <div><dt>已录入文献观测</dt><dd id="heroLiteratureRows">238 条</dd></div>
           <div><dt>核验文献记录</dt><dd id="heroLiterature">34 条</dd></div>
           <div><dt>microeco 实测版本</dt><dd id="heroMicroVersion">2.5.0</dd></div>
@@ -59,8 +61,8 @@
         <div class="truth-icon" aria-hidden="true">!</div>
         <div>
           <p class="eyebrow">研究结论状态</p>
-          <h2>当前不能对您的田块下结论；文献移植案例已有可复算结论</h2>
-          <p id="statusExplanation">工作区仍没有您的原始流量、能量或测序表。下面新增“文献移植案例”：1 条物质流与 28 条能量流记录已真实进入标准工作流并产生研究结论，但不会冒充您的田间实测。</p>
+          <h2>您的田块仍无原始数据；已加入明确标注的合成演示田块</h2>
+          <p id="statusExplanation">已按请求生成可复现的虚拟田块数据并上传：稻鱼与稻螺各 3 个重复小区，共 120 条物质流和 48 条能量流记录。它会产生演示性统计结论，但所有页面、文件和结论均醒目标注“合成数据，非真实试验”。</p>
           <p class="source-line"><span id="scopeText">检索范围：当前工作区与 Documents/Codex 下的数据文件</span> · <a href="data/project_status.json">查看机器可读状态</a></p>
         </div>
       </div>
@@ -85,6 +87,62 @@
           <strong id="statSkill">通过</strong>
           <small>SKILL 校验与官方示例</small>
         </article>
+      </div>
+    </section>
+
+    <section id="synthetic-field" class="section-wrap section-block synthetic-section">
+      <div class="synthetic-banner" role="note">
+        <div class="truth-icon" aria-hidden="true">Σ</div>
+        <div>
+          <p class="eyebrow">SYNTHETIC DEMONSTRATION DATA</p>
+          <h2>合成田块数据：不是实地试验，不能作为科研证据</h2>
+          <p>以下稻鱼与稻螺差异由生成脚本预先设定，仅用于演示真实工作流的数据导入、N/P 平衡、统计比较、EROI 与可视化。任何数值结论都没有田间经验效力。</p>
+        </div>
+      </div>
+
+      <div class="stat-grid literature-stat-grid">
+        <article class="stat-card">
+          <span class="stat-label">虚拟试验设计</span>
+          <strong>2×3</strong>
+          <small>稻鱼/稻螺各 3 个 0.1-ha 小区</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">物质流记录</span>
+          <strong>120</strong>
+          <small>N/P 输入、输出、损失、库存、内部循环</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">能量流记录</span>
+          <strong>48</strong>
+          <small>直接、间接投入和可食/副产物产出</small>
+        </article>
+        <article class="stat-card verified">
+          <span class="stat-label">合成 N 残差差</span>
+          <strong id="syntheticNdiff">23.8</strong>
+          <small>kg N ha⁻¹；稻鱼高于稻螺</small>
+        </article>
+      </div>
+
+      <div class="synthetic-chart-grid">
+        <article class="synthetic-chart-card">
+          <div class="card-topline"><span>物质流</span><span class="status-badge synthetic">SYNTHETIC</span></div>
+          <h3>N / P 会计残差均值 ± SD</h3>
+          <div id="syntheticMaterialChart" class="chart-host" role="img" aria-label="合成田块 N 和 P 残差图"></div>
+        </article>
+        <article class="synthetic-chart-card">
+          <div class="card-topline"><span>能量流</span><span class="status-badge synthetic">SYNTHETIC</span></div>
+          <h3>毛 EROI 与净能量权衡</h3>
+          <div id="syntheticEnergyChart" class="chart-host" role="img" aria-label="合成田块毛 EROI 图"></div>
+        </article>
+      </div>
+
+      <div class="synthetic-readout" id="syntheticReadout"></div>
+      <div class="case-conclusion-grid" id="syntheticConclusionGrid"></div>
+      <div class="data-download-row">
+        <a href="data/case_synthetic_field/flow_records.csv">下载合成物质流 CSV</a>
+        <a href="data/case_synthetic_field/energy_records.csv">下载合成能量流 CSV</a>
+        <a href="data/case_synthetic_field/synthetic_generation_manifest.json">生成清单</a>
+        <a href="data/synthetic_case_analysis.json">机器可读演示结论</a>
       </div>
     </section>
 

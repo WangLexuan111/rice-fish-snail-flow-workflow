@@ -35,6 +35,13 @@ for (const name of ['README.md', 'case_manifest.json', 'flow_records.csv', 'ener
   await fs.copyFile(path.join(caseDir, name), path.join(docsCaseDir, name));
 }
 
+const syntheticDir = path.join(dataDir, 'case_projects', 'synthetic_field');
+const docsSyntheticDir = path.join(docsData, 'case_synthetic_field');
+await fs.mkdir(docsSyntheticDir, { recursive: true });
+for (const name of ['README.md', 'synthetic_generation_manifest.json', 'flow_records.csv', 'energy_records.csv']) {
+  await fs.copyFile(path.join(syntheticDir, name), path.join(docsSyntheticDir, name));
+}
+
 const required = [
   'docs/index.html',
   'docs/assets/styles.css',
@@ -42,8 +49,11 @@ const required = [
   'docs/data/literature.json',
   'docs/data/literature_analysis.json',
   'docs/data/case_analysis.json',
+  'docs/data/synthetic_case_analysis.json',
   'docs/data/case_literature_transplant/flow_records.csv',
   'docs/data/case_literature_transplant/energy_records.csv',
+  'docs/data/case_synthetic_field/flow_records.csv',
+  'docs/data/case_synthetic_field/energy_records.csv',
   'docs/data/literature_observations.csv',
   'docs/data/microeco_official.json',
   'docs/data/project_status.json',

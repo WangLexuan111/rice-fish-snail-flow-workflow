@@ -1,0 +1,13 @@
+"mode","site","plot_id","season","period_start","period_end","boundary","substance","unit","inputs","outputs","stock_change","internal_recycling","residual","total_recovery_ratio"
+"rice-fish","SYNTHETIC_DEMO_SITE","RF1","synthetic_2026","2026-05-01","2026-09-30","plot","N","kg N ha^-1",170,96.5,0.8,20,72.7,0.567647058823529
+"rice-fish","SYNTHETIC_DEMO_SITE","RF1","synthetic_2026","2026-05-01","2026-09-30","plot","P","kg P ha^-1",27,13.9,0.3,3.5,12.8,0.514814814814815
+"rice-fish","SYNTHETIC_DEMO_SITE","RF2","synthetic_2026","2026-05-01","2026-09-30","plot","N","kg N ha^-1",177,99.5,0.5,21,77,0.562146892655367
+"rice-fish","SYNTHETIC_DEMO_SITE","RF2","synthetic_2026","2026-05-01","2026-09-30","plot","P","kg P ha^-1",28.4,14.4,0.2,3.7,13.8,0.507042253521127
+"rice-fish","SYNTHETIC_DEMO_SITE","RF3","synthetic_2026","2026-05-01","2026-09-30","plot","N","kg N ha^-1",166,94.1,1,19.5,70.9,0.566867469879518
+"rice-fish","SYNTHETIC_DEMO_SITE","RF3","synthetic_2026","2026-05-01","2026-09-30","plot","P","kg P ha^-1",26.2,13.4,0.4,3.4,12.4,0.511450381679389
+"rice-snail","SYNTHETIC_DEMO_SITE","RS1","synthetic_2026","2026-05-01","2026-09-30","plot","N","kg N ha^-1",138,87.5,0.6,18,49.9,0.634057971014493
+"rice-snail","SYNTHETIC_DEMO_SITE","RS1","synthetic_2026","2026-05-01","2026-09-30","plot","P","kg P ha^-1",19.8,12.75,0.25,2.8,6.8,0.643939393939394
+"rice-snail","SYNTHETIC_DEMO_SITE","RS2","synthetic_2026","2026-05-01","2026-09-30","plot","N","kg N ha^-1",141.5,89.6,0.5,18.6,51.4,0.63321554770318
+"rice-snail","SYNTHETIC_DEMO_SITE","RS2","synthetic_2026","2026-05-01","2026-09-30","plot","P","kg P ha^-1",20.3,13.1,0.2,2.9,7,0.645320197044335
+"rice-snail","SYNTHETIC_DEMO_SITE","RS3","synthetic_2026","2026-05-01","2026-09-30","plot","N","kg N ha^-1",134.5,85.8,0.7,17.6,48,0.637918215613383
+"rice-snail","SYNTHETIC_DEMO_SITE","RS3","synthetic_2026","2026-05-01","2026-09-30","plot","P","kg P ha^-1",19.4,12.55,0.3,2.7,6.55,0.646907216494845

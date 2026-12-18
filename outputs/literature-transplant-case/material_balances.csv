@@ -1,2 +1,2 @@
 "mode","site","plot_id","season","period_start","period_end","boundary","substance","unit","inputs","outputs","stock_change","internal_recycling","residual","total_recovery_ratio"
-"TR","Guzhiyun_Aquaculture_Base","reported_TR_management","annual_2018_2022","annual_application","annual_application","plot","N","kg N",150,0,0,0,150,0
+"TR","Guzhiyun_Aquaculture_Base","reported_TR_management","annual_2018_2022","annual_application","annual_application","plot","N","kg N ha^-1",150,0,0,0,150,0

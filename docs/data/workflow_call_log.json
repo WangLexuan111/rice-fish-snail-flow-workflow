@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T15:52:00Z",
+  "generated_at_utc": "2026-12-18T16:05:00Z",
   "environment": {
     "r_version": "4.6.2",
     "microeco_version": "2.5.0",
@@ -92,6 +92,26 @@
       "call": "Edge headless executable-case interaction validation",
       "status": "passed",
       "result": "Case banner, five conclusion cards, energy chart and material-balance tab rendered without runtime errors; the page keeps the case explicitly separated from user field data."
+    },
+    {
+      "call": "scripts/generate_synthetic_field.mjs",
+      "status": "passed",
+      "result": "Generated explicitly labelled synthetic rice-fish/rice-snail demonstration with 6 plots, 120 material-flow rows and 48 energy-flow rows."
+    },
+    {
+      "call": "analyze_flows.R on synthetic field inputs",
+      "status": "passed",
+      "result": "Produced synthetic N/P balances, exploratory mode comparisons and EROI outputs; normalized material units now explicitly include ha^-1."
+    },
+    {
+      "call": "scripts/summarize_synthetic_case.mjs",
+      "status": "passed",
+      "result": "Generated four demonstration conclusions while labelling every value synthetic and non-evidentiary for field decisions."
+    },
+    {
+      "call": "Edge headless synthetic-field validation",
+      "status": "passed",
+      "result": "Both charts, four conclusion cards and SYNTHETIC warning labels rendered without runtime errors; the page states the synthetic data cannot be used as scientific evidence."
     }
   ]
 }

@@ -10,6 +10,10 @@
   "literature_transplant_case_loaded": true,
   "literature_transplant_case_flow_records": 1,
   "literature_transplant_case_energy_records": 28,
+  "synthetic_field_case_loaded": true,
+  "synthetic_field_case_material_records": 120,
+  "synthetic_field_case_energy_records": 48,
+  "synthetic_field_case_disclaimer": "All synthetic case observations are virtual demonstration values, not a real field trial.",
   "search_scope": [
     "current project workspace (recursive)",
     "C:/Users/wlx13/Documents/Codex (CSV, TSV, XLSX, XLS, RDS, RData, BIOM and TXT files)"
@@ -22,6 +26,6 @@
     "energy_records.csv: carrier, stage, energy_MJ and conversion-factor records",
     "otu_table.csv, sample_table.csv, taxonomy_table.csv: optional microbiome project inputs"
   ],
-  "allowed_result_scope": "Official software validation, literature synthesis, literature-transplant executable case, workflow design and reproducible code only.",
+  "allowed_result_scope": "Official software validation, literature synthesis, literature-transplant executable case, explicitly labelled synthetic demonstration field, workflow design and reproducible code only.",
   "forbidden_result_scope": "No claim about nutrient balance, EROI, material cycling or microbial effects of the absent project plots is made."
 }

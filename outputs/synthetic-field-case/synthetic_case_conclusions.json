@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-18T15:47:24.697Z",
+    "label": "SYNTHETIC FIELD DEMONSTRATION",
+    "warning": "Every observation is synthetic. Not a real field experiment.",
+    "design": {
+      "modes": [
+        "rice-fish",
+        "rice-snail"
+      ],
+      "plots_per_mode": 3,
+      "area_ha": 0.1
+    }
+  },
+  "material_summary": [
+    {
+      "mode": "rice-fish",
+      "substance": "N",
+      "unit": "kg N ha^-1",
+      "n": 3,
+      "mean_residual": 73.5333333333333,
+      "sd_residual": 3.13421973277773,
+      "min_residual": 70.9,
+      "max_residual": 77
+    },
+    {
+      "mode": "rice-fish",
+      "substance": "P",
+      "unit": "kg P ha^-1",
+      "n": 3,
+      "mean_residual": 13,
+      "sd_residual": 0.721110255092796,
+      "min_residual": 12.4,
+      "max_residual": 13.8
+    },
+    {
+      "mode": "rice-snail",
+      "substance": "N",
+      "unit": "kg N ha^-1",
+      "n": 3,
+      "mean_residual": 49.7666666666667,
+      "sd_residual": 1.70391705588428,
+      "min_residual": 48,
+      "max_residual": 51.4
+    },
+    {
+      "mode": "rice-snail",
+      "substance": "P",
+      "unit": "kg P ha^-1",
+      "n": 3,
+      "mean_residual": 6.78333333333333,
+      "sd_residual": 0.225462487641145,
+      "min_residual": 6.55,
+      "max_residual": 7
+    }
+  ],
+  "material_comparisons": [
+    {
+      "substance": "N",
+      "unit": "kg N ha^-1",
+      "reference_mode": "rice-fish",
+      "comparison_mode": "rice-snail",
+      "mean_difference": 23.7666666666667,
+      "p_value_wilcox_normal_approx": 0.0808555983700523,
+      "p_adjust_bh": 0.0808555983700523,
+      "caution": "n=3 per synthetic mode; exploratory normal-approximation Wilcoxon result."
+    },
+    {
+      "substance": "P",
+      "unit": "kg P ha^-1",
+      "reference_mode": "rice-fish",
+      "comparison_mode": "rice-snail",
+      "mean_difference": 6.21666666666667,
+      "p_value_wilcox_normal_approx": 0.0808555983700523,
+      "p_adjust_bh": 0.0808555983700523,
+      "caution": "n=3 per synthetic mode; exploratory normal-approximation Wilcoxon result."
+    }
+  ],
+  "energy_summary": [
+    {
+      "mode": "rice-fish",
+      "n": 3,
+      "input_mean_MJ_per_ha": 13173.333333333334,
+      "output_mean_MJ_per_ha": 115666.66666666667,
+      "net_mean_MJ_per_ha": 102493.33333333333,
+      "net_sd_MJ_per_ha": 1201.7209881388164,
+      "eroi_mean": 8.782242025455096,
+      "eroi_sd": 0.13214939782762755,
+      "eroi_min": 8.67603550295858,
+      "eroi_max": 8.93023255813953
+    },
+    {
+      "mode": "rice-snail",
+      "n": 3,
+      "input_mean_MJ_per_ha": 11466.666666666666,
+      "output_mean_MJ_per_ha": 108583.33333333333,
+      "net_mean_MJ_per_ha": 97116.66666666667,
+      "net_sd_MJ_per_ha": 1047.3458518241875,
+      "eroi_mean": 9.470544278024592,
+      "eroi_sd": 0.10091500276231284,
+      "eroi_min": 9.40975192472198,
+      "eroi_max": 9.58703374777975
+    }
+  ],
+  "conclusions": [
+    {
+      "id": "SYN-N1",
+      "statement": "合成稻鱼模式的 N 会计残差均值为 73.5 kg N ha^-1，稻螺为 49.8 kg N ha^-1；差值 23.8，探索性 Wilcoxon 正态近似 p=0.081。",
+      "scope": "仅描述生成器设定的合成模式差异，n=3；不是田间证据。"
+    },
+    {
+      "id": "SYN-P1",
+      "statement": "合成稻鱼模式的 P 残差均值为 13.0 kg P ha^-1，稻螺为 6.8 kg P ha^-1；差值 6.2，p=0.081。",
+      "scope": "合成生成值；残差仍混合库存与未测过程，不是损失测量。"
+    },
+    {
+      "id": "SYN-E1",
+      "statement": "合成稻螺模式毛 EROI 均值 9.47，高于稻鱼的 8.78；但稻鱼净能量 102493 MJ ha^-1 高于稻螺的 97117。",
+      "scope": "生成器数值的算术结果；效率与绝对净能量结论不同。"
+    },
+    {
+      "id": "SYN-B0",
+      "statement": "所有模式差异均来自人为设定的合成基线，仅用于演示数据导入、平衡、统计和可视化流程；不可作为真实稻鱼/稻螺产量、环境或推广结论。",
+      "scope": "数据真实性边界。"
+    }
+  ]
+}

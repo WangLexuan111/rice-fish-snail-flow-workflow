@@ -104,6 +104,8 @@ if (file.exists(flow_path)) {
     stop("flow_records values must be non-negative except signed stock_change rows")
   }
   flow$value_per_ha <- flow$value / flow$area_ha
+  flow$unit_reported <- flow$unit
+  flow$unit <- paste(flow$unit, "ha^-1")
   write.csv(flow, file.path(out_dir, "flow_records_normalized.csv"), row.names = FALSE)
 
   keys <- c(

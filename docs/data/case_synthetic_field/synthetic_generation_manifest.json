@@ -1,0 +1,18 @@
+{
+  "case_id": "synthetic_rice_fish_snail_2026",
+  "label": "SYNTHETIC DEMONSTRATION DATA - NOT A REAL FIELD TRIAL",
+  "generated_on": "2026-12-18",
+  "generator": "scripts/generate_synthetic_field.mjs",
+  "seed_label": 20261218,
+  "design": {
+    "modes": [
+      "rice-fish",
+      "rice-snail"
+    ],
+    "plots_per_mode": 3,
+    "plot_area_ha": 0.1,
+    "total_plots": 6,
+    "season": "synthetic_2026"
+  },
+  "warning": "All values were created for software demonstration. They have no empirical standing and must not be cited as field results."
+}

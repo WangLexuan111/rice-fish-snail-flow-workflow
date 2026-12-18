@@ -54,6 +54,17 @@
 
 交互结论见网页 [“可执行案例项目”](https://wanglexuan111.github.io/rice-fish-snail-flow-workflow/#case-project)。
 
+## 合成演示田块
+
+按用户明确要求，仓库还保留一个**故意合成、明确标注且不得用于科研决策**的虚拟田块试验：`data/case_projects/synthetic_field/`。
+
+- 稻鱼与稻螺各 3 个 0.1-ha 虚拟小区；
+- 120 条 N/P 输入、输出、损失、库存变化与内部循环记录；
+- 48 条能量记录；
+- 由 `scripts/generate_synthetic_field.mjs` 可重复生成，清单记录“全部数值为合成演示”。
+
+标准工作流实际运行得到的演示结论包括：合成稻鱼 N/P 残差分别比稻螺高 23.8 kg N ha⁻¹ 与 6.2 kg P ha⁻¹（n=3，探索性 Wilcoxon p=0.081）；合成稻螺毛 EROI 较高（9.47 vs 8.78），但稻鱼净能量较高（102,493 vs 97,117 MJ ha⁻¹）。这些差异来自生成器设定，不是田块发现。网页 [“合成田块”](https://wanglexuan111.github.io/rice-fish-snail-flow-workflow/#synthetic-field) 以斜纹警示区、`SYNTHETIC` 标签和非经验效力结论展示。
+
 ## microeco 官方示例实测
 
 环境为 R 4.6.2、CRAN `microeco` 2.5.0。官方 `dataset` 有 90 个样本、404 个特征、三组各 30 个样本，且每样本已为 1000 reads。
