@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="稻鱼与稻螺物质流、能量流和 microeco 微生物分析的证据化工作流、文献库与可复现验证。">
+  <title>稻鱼与稻螺物质—能量流研究工作台</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到页面顶部">
+      <span class="brand-mark" aria-hidden="true">流</span>
+      <span>稻鱼 · 稻螺流分析</span>
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#status">证据状态</a>
+      <a href="#design">系统边界</a>
+      <a href="#data">数据接口</a>
+      <a href="#literature">文献</a>
+      <a href="#microeco">microeco</a>
+      <a href="#reproduce">复现</a>
+    </nav>
+    <button id="themeToggle" class="icon-button" type="button" aria-label="切换明暗主题">◐</button>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">可审计 · 可复现 · 明确证据边界</p>
+        <h1>把物质流、能量流与微生物关联放在同一条证据链上</h1>
+        <p class="lead">面向稻鱼和稻螺模式的田间尺度工作流：先定义边界与实验单元，再计算养分收支、EROI 与不确定性；只有存在项目测序表时，才用官方 microeco API 接入微生物分析。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#status">先看证据状态</a>
+          <a class="button" href="#microeco">查看 microeco 实测验证</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="项目摘要">
+        <div class="hero-panel-label">当前工作区</div>
+        <div class="hero-number" id="heroProjectRows">0</div>
+        <p>条稻鱼/稻螺项目流量记录</p>
+        <hr>
+        <dl class="compact-list">
+          <div><dt>官方 microeco 示例</dt><dd id="heroMicroSamples">90 样本</dd></div>
+          <div><dt>核验文献记录</dt><dd id="heroLiterature">34 条</dd></div>
+          <div><dt>microeco 实测版本</dt><dd id="heroMicroVersion">2.5.0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="status" class="section-wrap section-block truth-section">
+      <div class="truth-banner">
+        <div class="truth-icon" aria-hidden="true">!</div>
+        <div>
+          <p class="eyebrow">研究结论状态</p>
+          <h2>当前不能对您的稻鱼/稻螺地块下物质、养分或能量结论</h2>
+          <p id="statusExplanation">工作区和允许检索的工作文档中没有发现项目原始流量、能量或测序数据。本站展示的统计图全部来自 microeco 官方包示例，仅用于证明软件流程可以运行。</p>
+          <p class="source-line"><span id="scopeText">检索范围：当前工作区与 Documents/Codex 下的数据文件</span> · <a href="data/project_status.json">查看机器可读状态</a></p>
+        </div>
+      </div>
+      <div class="stat-grid" aria-label="关键状态">
+        <article class="stat-card">
+          <span class="stat-label">项目流量观测</span>
+          <strong id="statFlowRows">0</strong>
+          <small>不能计算项目 N/P 平衡</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">项目能量观测</span>
+          <strong id="statEnergyRows">0</strong>
+          <small>不能计算项目 EROI</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">项目微生物表</span>
+          <strong id="statMicrobiome">未发现</strong>
+          <small>未关联田块与菌群</small>
+        </article>
+        <article class="stat-card verified">
+          <span class="stat-label">软件验证</span>
+          <strong id="statSkill">通过</strong>
+          <small>SKILL 校验与官方示例</small>
+        </article>
+      </div>
+    </section>
+
+    <section id="design" class="section-wrap section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / 系统边界</p>
+          <h2>先画出跨越边界的东西</h2>
+        </div>
+        <p>内部循环只算一次。鱼粪、螺粪或稻株残体若在系统内部被利用，是内部转移，不能同时当作外部输入和外部输出。</p>
+      </div>
+
+      <div class="layer-controls" role="group" aria-label="切换观察层">
+        <button type="button" data-layer="N" aria-pressed="true">氮 N</button>
+        <button type="button" data-layer="P" aria-pressed="false">磷 P</button>
+        <button type="button" data-layer="energy" aria-pressed="false">能量</button>
+        <button type="button" data-layer="microbe" aria-pressed="false">微生物</button>
+      </div>
+
+      <div class="system-layout">
+        <div class="flow-diagram" aria-label="稻鱼与稻螺概念流图">
+          <div class="flow-node outside">
+            <span class="node-kicker">边界外</span>
+            <strong>肥料 · 饲料 · 能源</strong>
+            <small>只记录跨边界输入</small>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-core">
+            <div class="boundary-label">地块边界 · 1 ha · 1 季</div>
+            <div class="core-grid">
+              <div class="flow-node" data-node="water"><span class="node-kicker">水体</span><strong>田面水</strong><small>溶解 N/P、悬浮物</small></div>
+              <div class="flow-node" data-node="soil"><span class="node-kicker">土壤 / 沉积物</span><strong>养分库</strong><small>记录期初与期末</small></div>
+              <div class="flow-node" data-node="rice"><span class="node-kicker">初级生产</span><strong>水稻</strong><small>籽粒、秸秆、根系</small></div>
+              <div class="flow-node accent" data-node="animal"><span class="node-kicker">养殖生物</span><strong>鱼 / 螺</strong><small>必须鉴定到种</small></div>
+              <div class="loop-label" aria-hidden="true">↺ 内部循环：排泄物 · 残体 · 底栖摄食</div>
+              <div class="flow-node microbe" data-node="microbe"><span class="node-kicker">可选机制层</span><strong>微生物群落</strong><small>不是一条自动的物质流</small></div>
+            </div>
+          </div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node outside">
+            <span class="node-kicker">边界外</span>
+            <strong>产品 · 损失 · 库存变化</strong>
+            <small>输出与残余分别报告</small>
+          </div>
+        </div>
+        <aside class="layer-note" aria-live="polite">
+          <p class="eyebrow" id="layerKicker">当前观察层</p>
+          <h3 id="layerTitle">氮流：输入、输出、库存变化</h3>
+          <p id="layerDescription">跨边界输入包括肥料、饲料和灌溉带入的氮；输出包括籽粒、鱼/螺可食部分、秸秆移除及已测量的气体、径流和渗漏损失。</p>
+          <div class="formula" id="layerFormula">residual = inputs − outputs − stock_change</div>
+          <p class="fine-print" id="layerCaveat">残差不是单一损失。只有分别测到库存变化和损失项时，才能把残差归因给某个过程。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="data" class="section-wrap section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / 数据接口</p>
+          <h2>缺哪些表，结论就停在哪里</h2>
+        </div>
+        <p>脚本读取长表，不在代码里偷偷补单位、补重复、补日期。空模板是字段说明，不是观测数据。</p>
+      </div>
+      <div class="data-grid">
+        <article class="data-card">
+          <div class="card-topline"><span>物质 / 养分流</span><span class="status-badge missing">缺失</span></div>
+          <h3><code>flow_records.csv</code></h3>
+          <p>一行一条实测流量。必须明确 <code>plot_id</code>、<code>boundary</code>、<code>direction</code>、<code>substance</code>、<code>value</code>、<code>unit</code> 和面积。</p>
+          <p class="keyword-line">方向：input · output · internal · stock_change</p>
+          <a href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/blob/main/data/templates/flow_records.csv" data-github-link="data/templates/flow_records.csv">打开空白字段模板</a>
+        </article>
+        <article class="data-card">
+          <div class="card-topline"><span>能量流</span><span class="status-badge missing">缺失</span></div>
+          <h3><code>energy_records.csv</code></h3>
+          <p>记录载体、阶段、边界、用途、<code>energy_MJ</code>、面积与换算来源；直接投入和间接投入分开。</p>
+          <p class="keyword-line">EROI 必须随边界命名，不能只写一个数</p>
+          <a href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/blob/main/data/templates/energy_records.csv" data-github-link="data/templates/energy_records.csv">打开空白字段模板</a>
+        </article>
+        <article class="data-card">
+          <div class="card-topline"><span>microeco</span><span class="status-badge missing">缺失</span></div>
+          <h3><code>otu_table.csv</code> 等三表</h3>
+          <p>特征×样本丰度表、样本表和分类表。样本名与丰度列名严格对齐；排序前必须根据真实深度决定参数。</p>
+          <p class="keyword-line">官方 API：microtable → trans_alpha / trans_beta / trans_network</p>
+          <a href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/blob/main/data/templates/otu_table.csv" data-github-link="data/templates/otu_table.csv">打开空白字段模板</a>
+        </article>
+      </div>
+
+      <div class="formula-grid">
+        <article>
+          <span class="formula-index">M1</span>
+          <h3>物质守恒检查</h3>
+          <code>residual = inputs − outputs − stock_change</code>
+          <p>单位换算和面积归一化先于求和；内部循环单列。</p>
+        </article>
+        <article>
+          <span class="formula-index">M2</span>
+          <h3>养分表观回收率</h3>
+          <code>outputs / inputs</code>
+          <p>仅在同一物质、同一单位、同一季和同一边界内解释。</p>
+        </article>
+        <article>
+          <span class="formula-index">E1</span>
+          <h3>净能量与毛 EROI</h3>
+          <code>EROI = gross_output / energy_input</code>
+          <p>直接、直接+间接、是否含基础设施必须分别报告。</p>
+        </article>
+        <article>
+          <span class="formula-index">S1</span>
+          <h3>统计独立单元</h3>
+          <code>n = 独立处理地块数</code>
+          <p>同地块重复采样不是新重复；小样本只作探索性推断。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="literature" class="section-wrap section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 / 文献与标准</p>
+          <h2>文献按“能回答什么问题”组织</h2>
+        </div>
+        <p>共 <strong id="literatureCount">34</strong> 条经 DOI/OpenAlex 元数据核验的记录。它不是穷尽式系统综述；检索日期、查询式和原始命中数已公开。</p>
+      </div>
+      <div class="literature-toolbar">
+        <div id="literatureCategories" class="filter-row" role="group" aria-label="按主题筛选"></div>
+        <label class="search-box">
+          <span>搜索标题、作者或期刊</span>
+          <input id="literatureSearch" type="search" placeholder="例如 phosphorus、microeco、rice-snail">
+        </label>
+      </div>
+      <p class="result-count" id="literatureResultCount" aria-live="polite"></p>
+      <div id="literatureGrid" class="literature-grid"></div>
+      <div class="literature-note">
+        <strong>证据缺口：</strong>在记录的 OpenAlex 标题检索中，未发现同时给出稻螺共作完整物质流与能量流协议的论文。准确表述是“本次定向检索未发现”，不是“世界上没有”。
+        <a href="data/literature_search_log.json">查看检索日志</a>
+      </div>
+    </section>
+
+    <section id="microeco" class="section-wrap section-block verification-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">04 / 官方示例实测</p>
+          <h2>microeco 流程可运行，但这些不是田间数据</h2>
+        </div>
+        <p>官方 <code>dataset</code>：90 个样本、404 个特征、CW/IW/TW 各 30 个；每样本已是 1000 reads，因此没有重复稀释。R 4.6.2，microeco 2.5.0。</p>
+      </div>
+
+      <div class="verification-warning" role="note">
+        <strong>重要边界</strong>
+        <span>下方 α 多样性、β 多样性和网络图来自 <code>ChiLiubio/microeco</code> 随包示例。它们验证 API、统计和可视化，不能解释为稻鱼或稻螺处理效应。</span>
+      </div>
+
+      <div class="chart-tabs" role="tablist" aria-label="microeco 验证图">
+        <button type="button" role="tab" id="tab-alpha" aria-controls="panel-alpha" aria-selected="true">α 多样性</button>
+        <button type="button" role="tab" id="tab-beta" aria-controls="panel-beta" aria-selected="false">β 多样性</button>
+        <button type="button" role="tab" id="tab-network" aria-controls="panel-network" aria-selected="false">共现网络</button>
+      </div>
+
+      <div id="panel-alpha" class="chart-panel" role="tabpanel" aria-labelledby="tab-alpha">
+        <div class="chart-controls">
+          <label>指标
+            <select id="alphaMetric">
+              <option value="Shannon">Shannon</option>
+              <option value="Observed">Observed</option>
+              <option value="Chao1">Chao1</option>
+              <option value="Simpson">Simpson</option>
+            </select>
+          </label>
+          <div class="group-filter" id="alphaGroups" role="group" aria-label="显示组"></div>
+        </div>
+        <div class="chart-layout">
+          <div><div id="alphaChart" class="chart-host" role="img" aria-label="官方示例数据的分组 α 多样性图"></div></div>
+          <aside class="chart-readout">
+            <p class="eyebrow">统计读法</p>
+            <h3 id="alphaReadoutTitle">Shannon 指数的三组比较</h3>
+            <p id="alphaReadoutText"></p>
+            <div id="alphaTestTable" class="mini-table"></div>
+            <p class="fine-print">箱体为四分位数，点为样本；Kruskal–Wallis 检验后使用 BH 校正。未显著不等于“没有差异”。</p>
+          </aside>
+        </div>
+      </div>
+
+      <div id="panel-beta" class="chart-panel" role="tabpanel" aria-labelledby="tab-beta" hidden>
+        <div class="chart-controls">
+          <div class="group-filter" id="betaGroups" role="group" aria-label="显示组"></div>
+        </div>
+        <div class="chart-layout">
+          <div><div id="pcoaChart" class="chart-host" role="img" aria-label="官方示例数据的 Bray-Curtis PCoA 图"></div></div>
+          <aside class="chart-readout">
+            <p class="eyebrow">群落差异</p>
+            <h3>Bray–Curtis PCoA + ANOSIM</h3>
+            <p id="pcoaReadoutText"></p>
+            <div class="evidence-chip"><strong id="anosimR">R = 0.643</strong><span id="anosimP">p = 0.001 · 999 次置换</span></div>
+            <p class="fine-print">ANOSIM 检验的是组间排序差异，不说明由哪个物种或营养处理造成。</p>
+          </aside>
+        </div>
+      </div>
+
+      <div id="panel-network" class="chart-panel" role="tabpanel" aria-labelledby="tab-network" hidden>
+        <div class="chart-controls">
+          <label>模块
+            <select id="networkModule"><option value="all">全部节点</option></select>
+          </label>
+          <p class="control-note">悬停或聚焦节点查看度、角色与分类。</p>
+        </div>
+        <div class="chart-layout network-layout">
+          <div>
+            <div id="networkChart" class="chart-host network-host" role="img" aria-label="官方示例数据的微生物共现网络"></div>
+            <div id="networkInfo" class="network-info" aria-live="polite">选择或悬停一个节点查看属性。</div>
+          </div>
+          <aside class="chart-readout">
+            <p class="eyebrow">网络属性</p>
+            <h3>关联结构，不是物质流</h3>
+            <p id="networkReadoutText"></p>
+            <dl class="metric-list" id="networkMetrics"></dl>
+            <p class="fine-print">Pearson 相关网络依赖过滤、阈值与样本构成；边只表示统计关联，不能画成氮、磷或能量转移。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusions" class="section-wrap section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">05 / 证据化结论</p>
+          <h2>把实测、软件验证与假设分开写</h2>
+        </div>
+        <p>每条结论都标明证据来源。项目结论要等项目数据通过字段校验后才能生成。</p>
+      </div>
+      <div class="conclusion-grid">
+        <article class="conclusion-card">
+          <span class="evidence-tag project">项目数据</span>
+          <h3>目前没有可计算的地块流量</h3>
+          <p><code>flow_records.csv</code> 与 <code>energy_records.csv</code> 均为零观测。因此不能报告稻鱼/稻螺的氮盈余、磷回收率、能量产投比或统计差异。</p>
+        </article>
+        <article class="conclusion-card">
+          <span class="evidence-tag official">官方示例</span>
+          <h3>α 多样性的组间差异未通过校正</h3>
+          <p id="conclusionAlpha">官方示例中各项 α 指标的 BH 校正 p 值均未达到 0.05；最小校正 p 值由脚本从公布结果直接计算。</p>
+        </article>
+        <article class="conclusion-card">
+          <span class="evidence-tag official">官方示例</span>
+          <h3>β 群落组成存在组间排序差异</h3>
+          <p id="conclusionBeta">Bray–Curtis ANOSIM 给出 R 与 p 值；PCoA 前两轴解释率有限，排序图只展示整体差异结构。</p>
+        </article>
+        <article class="conclusion-card">
+          <span class="evidence-tag official">官方示例</span>
+          <h3>网络显示模块化关联，不支持因果外推</h3>
+          <p id="conclusionNetwork">官方示例网络有 319 个节点、1070 条边与 20 个模块；这些是相关结构。科学解释必须回到实验设计，不能当作田块养分流边。</p>
+        </article>
+        <article class="conclusion-card wide">
+          <span class="evidence-tag literature">文献综合</span>
+          <h3>稻鱼证据较丰富，稻螺物质—能量流仍是明确缺口</h3>
+          <p>稻鱼研究已覆盖产量、氮损失、磷—微生物机制、温室气体和近邻系统能量评价；稻螺文献主要集中于螺生态、稻作表现、肠道/土壤菌群及入侵种风险。它们支持机制假设和指标选择，但不足以替代您项目中的实测输入、产品、损失和库存变化。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reproduce" class="section-wrap section-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">06 / 复现与调用</p>
+          <h2>代码、证据与运行记录都在仓库里</h2>
+        </div>
+        <p>SKILL 已通过官方校验器。分析脚本在项目输入缺失时拒绝生成结果；官方示例有独立脚本与明确标识。</p>
+      </div>
+      <div class="reproduce-grid">
+        <div class="code-card">
+          <div class="code-title">有项目数据后</div>
+          <pre><code>Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R \
+  --flows data/raw/flow_records.csv \
+  --energy data/raw/energy_records.csv \
+  --out outputs/flow-analysis</code></pre>
+          <p>只有通过单位、面积、重复编号和方向检查的数据才会进入计算。</p>
+        </div>
+        <div class="code-card">
+          <div class="code-title">有微生物三表后</div>
+          <pre><code>Rscript skill/rice-fish-snail-flows/scripts/microeco_pipeline.R \
+  --otu data/raw/otu_table.csv \
+  --sample data/raw/sample_table.csv \
+  --tax data/raw/taxonomy_table.csv \
+  --group Group --depth 10000 \
+  --out outputs/microeco-analysis</code></pre>
+          <p>示例中的 <code>10000</code> 只是 CLI 语法占位；实际值必须由样本深度与设计决定。</p>
+        </div>
+      </div>
+      <div class="artifact-grid">
+        <a class="artifact-link" href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/blob/main/skill/rice-fish-snail-flows/SKILL.md">
+          <span>SKILL.md</span><small>任务触发、硬约束与执行流程</small>
+        </a>
+        <a class="artifact-link" href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/tree/main/skill/rice-fish-snail-flows/references">
+          <span>方法参考</span><small>数据模式、microeco API、证据规则</small>
+        </a>
+        <a class="artifact-link" href="data/workflow_call_log.json">
+          <span>调用记录</span><small>通过、拒跑与官方示例验证</small>
+        </a>
+        <a class="artifact-link" href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/tree/main/docs/upstream">
+          <span>上游镜像记录</span><small>固定到 commit 的官方克隆</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <p>本页由仓库内静态数据生成，无后端收集。文献元数据来自 OpenAlex 与 DOI；microeco 结果由公开包示例实际运行。</p>
+    <p><a href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow">GitHub 仓库</a> · <a href="data/literature_search_log.json">检索日志</a> · <a href="data/project_status.json">项目状态</a></p>
+  </footer>
+</body>
+</html>

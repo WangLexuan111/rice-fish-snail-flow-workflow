@@ -1,0 +1,11 @@
+"metric","value"
+"Vertex",319
+"Edge",1070
+"Average_degree",6.70846394984326
+"Average_path_length",5.05760111645109
+"Network_diameter",16
+"Clustering_coefficient",0.606757259865972
+"Density",0.0210957985844128
+"Heterogeneity",0.804910176466593
+"Centralization",0.066954515880996
+"Modularity",0.746650887167741

@@ -1,0 +1,17 @@
+{
+  "search_date": "2026-12-18",
+  "database": "OpenAlex",
+  "method": "Targeted title searches plus DOI metadata verification; not a full systematic review",
+  "queries_and_raw_counts": [
+    { "filter": "title.search:rice fish", "raw_count": 1481 },
+    { "filter": "title.search:rice-fish", "raw_count": 1481 },
+    { "filter": "title.search:rice snail", "raw_count": 257 },
+    { "filter": "title.search:Bellamya rice", "raw_count": 3 },
+    { "filter": "title.search:Cipangopaludina rice", "raw_count": 10 },
+    { "filter": "title.search:rice-fish nitrogen", "raw_count": 24 },
+    { "filter": "title.search:rice fish energy", "raw_count": 7 },
+    { "filter": "title.search:rice fish nutrient", "raw_count": 29 }
+  ],
+  "screening_note": "Raw counts include pest biology, food-science, and unrelated word matches. Counts are not evidence totals. The 34 selected records in data/literature.json were retained for direct relevance to system evidence, flow methods, energy methods, LCA protocols, or the verified microeco workflow.",
+  "identified_gap": "In the stated title searches, no record directly combined rice-snail co-culture with a full material-flow and energy-flow protocol. This means 'not found in this targeted search', not that no such study exists."
+}

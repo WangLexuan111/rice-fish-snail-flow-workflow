@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-18T14:42:00Z",
+  "environment": {
+    "r_version": "4.6.2",
+    "microeco_version": "2.5.0",
+    "node_version": "24.22.3"
+  },
+  "calls": [
+    {
+      "call": "recursive project inventory",
+      "status": "completed",
+      "result": "No project raw flow, energy or microbiome tables were present."
+    },
+    {
+      "call": "git clone official ChiLiubio repositories",
+      "status": "completed",
+      "result": "Tutorial, package, Nature Protocols code, network protocol and meconetcomp were pinned locally."
+    },
+    {
+      "call": "quick_validate.py skill/rice-fish-snail-flows",
+      "status": "passed",
+      "result": "Skill is valid."
+    },
+    {
+      "call": "scripts/run_official_microeco_example.R",
+      "status": "passed",
+      "result": "Official microeco dataset: 90 samples, 404 features; alpha, PCoA/ANOSIM and network outputs generated."
+    },
+    {
+      "call": "analyze_flows.R with absent project inputs",
+      "status": "refused_as_designed",
+      "exit_code": 1,
+      "result": "No flow or energy records were found; no results were generated."
+    },
+    {
+      "call": "analyze_flows.R with repository header-only templates",
+      "status": "refused_as_designed",
+      "exit_code": 1,
+      "result": "flow_records contains zero observations."
+    },
+    {
+      "call": "analyze_flows.R software smoke test in work/",
+      "status": "passed",
+      "result": "A clearly labeled non-project test fixture exercised balances and EROI. The fixture is excluded from deliverables and not used in any conclusion."
+    },
+    {
+      "call": "microeco_pipeline.R on package-exported official example CSVs",
+      "status": "passed",
+      "result": "Generic skill pipeline produced alpha, PCoA and network outputs for 90 official samples."
+    },
+    {
+      "call": "Edge headless interactive site validation",
+      "status": "passed",
+      "result": "34 literature cards rendered; alpha and beta charts drew 90 points each; network drew 319 nodes and 1070 edges; M1 filter produced 69 nodes and 397 internal edges; dark theme switched without runtime errors."
+    },
+    {
+      "call": "scripts/verify_repo.mjs",
+      "status": "passed",
+      "result": "Local references, JSON consistency, templates, 34 literature records and official microeco result counts verified."
+    }
+  ]
+}

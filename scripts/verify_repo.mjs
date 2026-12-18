@@ -1,0 +1,65 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '..');
+const errors = [];
+const readJson = async (relative) => JSON.parse(await fs.readFile(path.join(root, relative), 'utf8'));
+const assert = (condition, message) => {
+  if (!condition) errors.push(message);
+};
+
+const literature = await readJson('data/literature.json');
+const siteLiterature = await readJson('docs/data/literature.json');
+const micro = await readJson('docs/data/microeco_official.json');
+const status = await readJson('data/project_status.json');
+
+assert(literature.length === 34, `Expected 34 literature records, got ${literature.length}`);
+assert(siteLiterature.length === literature.length, 'Site literature count differs from source');
+assert(literature.every((item) => item.doi && item.doi_url.startsWith('https://doi.org/')), 'A literature record lacks DOI metadata');
+assert(micro.meta.warning.includes('not rice-fish'), 'Official example warning is missing');
+assert(micro.meta.samples_after === 90, 'Official example sample count is not 90');
+assert(micro.alpha.length === 810, `Expected 810 alpha rows, got ${micro.alpha.length}`);
+assert(micro.pcoa.length === 90, `Expected 90 PCoA rows, got ${micro.pcoa.length}`);
+assert(micro.network.nodes.length === 319, `Expected 319 network nodes, got ${micro.network.nodes.length}`);
+assert(micro.network.edges.length === 1070, `Expected 1070 network edges, got ${micro.network.edges.length}`);
+assert(status.project_raw_data_found === false, 'Project data status unexpectedly changed; review the report before publishing');
+
+for (const template of ['flow_records.csv', 'energy_records.csv', 'sample_table.csv', 'taxonomy_table.csv', 'otu_table.csv']) {
+  const text = await fs.readFile(path.join(root, 'data', 'templates', template), 'utf8');
+  const lines = text.trim().split(/\r?\n/);
+  assert(lines.length === 1, `Template ${template} is not header-only`);
+}
+
+const skill = await fs.readFile(path.join(root, 'skill', 'rice-fish-snail-flows', 'SKILL.md'), 'utf8');
+assert(skill.includes('name: rice-fish-snail-flows'), 'Skill frontmatter name missing');
+assert(!skill.includes('TODO'), 'Skill still contains TODO');
+
+const html = await fs.readFile(path.join(root, 'docs', 'index.html'), 'utf8');
+const localReferences = [...html.matchAll(/(?:href|src)="([^"]+)"/g)]
+  .map((match) => match[1])
+  .filter((value) => !/^(https?:|#|mailto:|data:)/.test(value));
+for (const reference of localReferences) {
+  const clean = reference.split('#')[0].split('?')[0];
+  try {
+    await fs.access(path.resolve(root, 'docs', clean));
+  } catch {
+    errors.push(`Broken local reference in docs/index.html: ${reference}`);
+  }
+}
+
+const js = await fs.readFile(path.join(root, 'docs', 'assets', 'app.js'), 'utf8');
+for (const dataFile of ['data/literature.json', 'data/microeco_official.json', 'data/project_status.json']) {
+  assert(js.includes(dataFile), `app.js does not reference ${dataFile}`);
+  try {
+    await fs.access(path.join(root, 'docs', dataFile));
+  } catch {
+    errors.push(`Missing site data file: ${dataFile}`);
+  }
+}
+
+if (errors.length) {
+  console.error(errors.map((error) => `FAIL: ${error}`).join('\n'));
+  process.exit(1);
+}
+console.log('Repository verification passed.');
+console.log(`Literature=${literature.length}, alphaRows=${micro.alpha.length}, pcoaRows=${micro.pcoa.length}, nodes=${micro.network.nodes.length}, edges=${micro.network.edges.length}`);

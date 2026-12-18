@@ -1,2 +1,104 @@
-# rice-fish-snail-flow-workflow
-Reproducible material/energy flow, literature, microeco protocol and interactive report for rice-fish and rice-snail systems
+# 稻鱼与稻螺物质—能量流分析工作流
+
+在线报告与交互图：<https://wanglexuan111.github.io/rice-fish-snail-flow-workflow/>
+
+本仓库保存一个可审计的田间尺度分析工作流，覆盖：
+
+- 稻鱼/稻螺系统的物质流、氮磷收支、内部循环与库存变化；
+- 能量载体、净能量和边界明确的 EROI；
+- `microeco` 微生物组预处理、α/β 多样性和关联网络接口；
+- 34 条经 DOI/OpenAlex 元数据核验的文献与软件文档；
+- 自建 Codex SKILL、分析脚本、空白字段模板、官方示例验证和调用记录。
+
+## 当前数据状态
+
+创建本仓库时，当前工作区和允许检索的 `Documents/Codex` 数据文件中没有发现本项目的流量、能量或测序原始表。因此：
+
+1. 不对稻鱼/稻螺地块报告氮磷平衡、养分回收率、EROI 或处理效应；
+2. 分析脚本在输入缺失或模板只有表头时拒绝生成结果；
+3. 页面中的统计图明确来自 R 包 `microeco` 随包官方示例，只用于软件验证；
+4. `data/literature_search_log.json` 记录检索式与原始命中数；这是定向检索，不是完整系统综述。
+
+## microeco 官方示例实测
+
+环境为 R 4.6.2、CRAN `microeco` 2.5.0。官方 `dataset` 有 90 个样本、404 个特征、三组各 30 个样本，且每样本已为 1000 reads。
+
+- α 多样性 Kruskal–Wallis 检验后，各项 BH 校正 p 值均大于 0.05；最小校正 p 为 0.434。
+- Bray–Curtis PCoA 前两轴解释 15.8% 和 12.3%；ANOSIM R = 0.643，p = 0.001（999 次置换）。
+- 官方 Pearson 相关网络示例经官方过滤与阈值产生 319 个节点、1070 条边、20 个模块；这是统计关联，不是物质流。
+
+这些数字属于官方示例数据，不属于本项目田间试验。
+
+## 目录
+
+```text
+docs/                                  GitHub Pages 网站与交互数据
+data/literature.json|csv               完整文献元数据与用途说明
+data/templates/                        空白数据模板，无虚构观测
+reports/analysis_report.md             可复现分析报告
+scripts/run_official_microeco_example.R 官方示例实测
+scripts/build_literature.mjs           从 DOI/OpenAlex 重建文献表
+skill/rice-fish-snail-flows/           自建 SKILL、参考与脚本
+docs/upstream/MICROECO_PROVENANCE.md   官方克隆与提交记录
+```
+
+## 运行
+
+### 1. 项目物质与能量数据
+
+将实测数据保存为 `data/raw/flow_records.csv` 和/或 `data/raw/energy_records.csv`，字段参照 `data/templates/`。
+
+```powershell
+Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+  --flows data/raw/flow_records.csv `
+  --energy data/raw/energy_records.csv `
+  --out outputs/flow-analysis
+```
+
+脚本输出逐行归一化记录、地块平衡、组摘要、探索性组间差异、EROI 和含输入 MD5 的运行清单。
+
+### 2. 项目 microeco 数据
+
+将丰度表、样本表和分类表保存到 `data/raw/`，提供根据测序深度与设计确定的 `--depth`。
+
+```powershell
+Rscript skill/rice-fish-snail-flows/scripts/microeco_pipeline.R `
+  --otu data/raw/otu_table.csv `
+  --sample data/raw/sample_table.csv `
+  --tax data/raw/taxonomy_table.csv `
+  --group Group --depth 10000 `
+  --out outputs/microeco-analysis
+```
+
+`10000` 是语法示例，不是默认科学参数。相关性网络需显式加 `--network`。
+
+### 3. 重建本页
+
+```powershell
+node scripts/build_literature.mjs
+node scripts/build_site_data.mjs
+```
+
+官方示例脚本：
+
+```powershell
+Rscript scripts/run_official_microeco_example.R
+```
+
+## SKILL
+
+入口为 [`skill/rice-fish-snail-flows/SKILL.md`](skill/rice-fish-snail-flows/SKILL.md)。它固定了边界、守恒、单位、统计独立单元、证据等级、小样本和 microeco 官方 API 约束，并已通过 `skill-creator` 的 `quick_validate.py`。
+
+## 文献与软件
+
+- `microeco` 教程：<https://chiliubio.github.io/microeco_tutorial/>
+- Nature Protocols 工作流代码：<https://github.com/ChiLiubio/microeco_protocol_v1>
+- MFA：Brunner & Rechberger，<https://doi.org/10.1201/9780203507209>
+- 养分收支不确定性：Oenema et al.，<https://doi.org/10.1016/s1161-0301(03)00067-4>
+- EROI 协议：Murphy et al.，<https://doi.org/10.3390/su3101888>
+- 2025 Nature Protocols 生命周期评价流程：<https://doi.org/10.1038/s41596-025-01206-z>
+- 完整清单见 [`data/literature.csv`](data/literature.csv) 和网页“文献与标准”部分。
+
+## 上游文档本地克隆
+
+教程、包源码、系统 protocol、network protocol 和 `meconetcomp` 已以浅克隆固定在本地 `work/upstream-*`；提交号、文件索引和重建命令见 [`docs/upstream/MICROECO_PROVENANCE.md`](docs/upstream/MICROECO_PROVENANCE.md)。大型上游图片和测试资产不重复提交到本仓库。

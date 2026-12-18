@@ -1,0 +1,44 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const root = path.resolve(import.meta.dirname, '..');
+const dataDir = path.join(root, 'data');
+const docsData = path.join(root, 'docs', 'data');
+
+await fs.mkdir(docsData, { recursive: true });
+
+const copies = [
+  'project_status.json',
+  'workflow_call_log.json',
+  'literature_search_log.json'
+];
+for (const name of copies) {
+  await fs.copyFile(path.join(dataDir, name), path.join(docsData, name));
+}
+
+const required = [
+  'docs/index.html',
+  'docs/assets/styles.css',
+  'docs/assets/app.js',
+  'docs/data/literature.json',
+  'docs/data/microeco_official.json',
+  'docs/data/project_status.json',
+  'docs/data/workflow_call_log.json',
+  'docs/figures/microeco_shannon.png',
+  'docs/figures/microeco_pcoa.png'
+];
+const manifest = {
+  built_at_utc: new Date().toISOString(),
+  files: {}
+};
+for (const relative of required) {
+  const full = path.join(root, relative);
+  const bytes = await fs.readFile(full);
+  manifest.files[relative] = {
+    bytes: bytes.length,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex')
+  };
+}
+await fs.writeFile(path.join(docsData, 'site_build.json'), JSON.stringify(manifest, null, 2) + '\n');
+console.log(`Site data ready; ${required.length} required assets hashed.`);

@@ -1,0 +1,3 @@
+interface:
+  display_name: "稻鱼与稻螺物质能量流"
+  short_description: "可审计地分析物质流、能量流、养分平衡并衔接 microeco 微生物分析"
