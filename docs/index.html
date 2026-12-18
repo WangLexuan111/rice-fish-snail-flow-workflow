@@ -60,9 +60,9 @@
       <div class="truth-banner">
         <div class="truth-icon" aria-hidden="true">!</div>
         <div>
-          <p class="eyebrow">研究结论状态</p>
-          <h2>您的田块仍无原始数据；已加入明确标注的合成演示田块</h2>
-          <p id="statusExplanation">已按请求生成可复现的虚拟田块数据并上传：稻鱼与稻螺各 3 个重复小区，共 120 条物质流和 48 条能量流记录。它会产生演示性统计结论，但所有页面、文件和结论均醒目标注“合成数据，非真实试验”。</p>
+          <p class="eyebrow">真实科研证据状态</p>
+          <h2>用户田块原始表待上传；真实文献证据与可复现工作流已完成</h2>
+          <p id="statusExplanation">仓库已分析 7 篇研究的 238 条已发表数值，覆盖能量算术审计、稻—螺—小龙虾土壤/微生物均值差、稻鱼产量阈值与物种生长；文献移植案例和合成田块作为独立可执行演示保留，其中合成数据不具备科研证据效力。</p>
           <p class="source-line"><span id="scopeText">检索范围：当前工作区与 Documents/Codex 下的数据文件</span> · <a href="data/project_status.json">查看机器可读状态</a></p>
         </div>
       </div>
@@ -598,7 +598,7 @@
       <div class="reproduce-grid">
         <div class="code-card">
           <div class="code-title">有项目数据后</div>
-          <pre><code>Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R \
+          <pre><code>Rscript skills/rice-fish-snail-flows/scripts/analyze_flows.R \
   --flows data/raw/flow_records.csv \
   --energy data/raw/energy_records.csv \
   --out outputs/flow-analysis</code></pre>
@@ -606,7 +606,7 @@
         </div>
         <div class="code-card">
           <div class="code-title">有微生物三表后</div>
-          <pre><code>Rscript skill/rice-fish-snail-flows/scripts/microeco_pipeline.R \
+          <pre><code>Rscript skills/rice-fish-snail-flows/scripts/microeco_pipeline.R \
   --otu data/raw/otu_table.csv \
   --sample data/raw/sample_table.csv \
   --tax data/raw/taxonomy_table.csv \
@@ -616,10 +616,10 @@
         </div>
       </div>
       <div class="artifact-grid">
-        <a class="artifact-link" href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/blob/main/skill/rice-fish-snail-flows/SKILL.md">
+        <a class="artifact-link" href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/blob/main/skills/rice-fish-snail-flows/SKILL.md">
           <span>SKILL.md</span><small>任务触发、硬约束与执行流程</small>
         </a>
-        <a class="artifact-link" href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/tree/main/skill/rice-fish-snail-flows/references">
+        <a class="artifact-link" href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/tree/main/skills/rice-fish-snail-flows/references">
           <span>方法参考</span><small>数据模式、microeco API、证据规则</small>
         </a>
         <a class="artifact-link" href="data/workflow_call_log.json">

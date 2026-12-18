@@ -5,7 +5,7 @@ description: Analyze material, nutrient, and energy flow cycles in rice-fish and
 
 # Rice-fish and rice-snail material and energy flow analysis
 
-Use this workflow to produce an auditable analysis from plot-level field records. The central rule is that every reported stock, flow, conversion factor, and statistical claim must trace to a measured record or a cited source.
+Produce an auditable analysis from plot-level field records. The central rule is that every reported stock, flow, conversion factor, and statistical claim must trace to a measured record or a cited source. Read [analysis-output-contract.md](references/analysis-output-contract.md) before building a new project so input fields, figures, quality gates, and output filenames remain compatible.
 
 ## Intake and system definition
 
@@ -13,6 +13,7 @@ Use this workflow to produce an auditable analysis from plot-level field records
 2. Define one functional unit and boundary before calculation, normally `one hectare, one production season`. Distinguish plot boundary, field boundary, and supply-chain boundary. Do not mix them in one total.
 3. Read [study-design-and-schemas.md](references/study-design-and-schemas.md) and map columns without silently guessing units. Never invent dates, treatments, sample sizes, conversion factors, or missing observations.
 4. Treat internal recycling separately from boundary inputs. For example, fish excreta consumed by rice is an internal transfer and must not also count as an external nutrient input. Stock changes need measured initial and final values.
+5. Never mix observed, literature-transcribed, and synthetic records. Literature rows retain DOI/table locators. Synthetic rows are allowed only on explicit request, use a separate `case_projects/synthetic_*` directory and generator script, and carry a warning in every manifest, figure, and conclusion.
 
 ## Calculations
 
@@ -55,3 +56,5 @@ Every analysis handoff must contain:
 3. machine-readable result tables and figures;
 4. a report separating observed results, literature context, and hypotheses;
 5. an execution log with command, software version, seed, timestamp, input hashes, and missing-data warnings.
+
+Before handoff, apply every gate in [analysis-output-contract.md](references/analysis-output-contract.md): schema and unit checks, area normalization, conservation residual, experimental-unit validation, figure units and accessible encodings, and a claim-to-evidence audit.

@@ -116,7 +116,7 @@ Zhou et al. (2022) 中成螺与幼螺肠道 `Aeromonas` 报道为 27.7% 与 30.8
 - 物质流：Wu et al. 方法部分报告 TR 小区施 20 kg 复合肥、N 为 15%，小区面积 10×20 m=0.02 ha。因此氮输入为 3 kg N/0.02 ha=150 kg N ha⁻¹。这是一条可追溯的标准 `flow_records.csv` 记录。
 - 能量流：Rahman & Barmon 表 2 的 28 条农场均值转换为标准 `energy_records.csv`，`n=90`，原值已为 MJ ha⁻¹，故以 `area_ha=1` 保持单位，不进行数值改造。
 
-标准脚本 `skill/rice-fish-snail-flows/scripts/analyze_flows.R` 实际运行后：
+标准脚本 `skills/rice-fish-snail-flows/scripts/analyze_flows.R` 实际运行后：
 
 | 案例实体 | 录入输入 MJ ha⁻¹ | 录入产出 MJ ha⁻¹ | 毛 EROI | 净能量 MJ ha⁻¹ | 仅可食部分 EROI |
 |---|---:|---:|---:|---:|---:|
@@ -214,7 +214,7 @@ Zhou et al. (2022) 中成螺与幼螺肠道 `Aeromonas` 报道为 27.7% 与 30.8
 
 ```powershell
 node scripts/build_literature_case_inputs.mjs
-Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+Rscript skills/rice-fish-snail-flows/scripts/analyze_flows.R `
   --flows data/case_projects/literature_transplant/flow_records.csv `
   --energy data/case_projects/literature_transplant/energy_records.csv `
   --out outputs/literature-transplant-case
@@ -225,7 +225,7 @@ node scripts/summarize_literature_case.mjs
 
 ```powershell
 node scripts/generate_synthetic_field.mjs
-Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+Rscript skills/rice-fish-snail-flows/scripts/analyze_flows.R `
   --flows data/case_projects/synthetic_field/flow_records.csv `
   --energy data/case_projects/synthetic_field/energy_records.csv `
   --out outputs/synthetic-field-case

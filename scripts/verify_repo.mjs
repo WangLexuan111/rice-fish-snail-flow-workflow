@@ -51,7 +51,7 @@ for (const template of ['flow_records.csv', 'energy_records.csv', 'sample_table.
   assert(lines.length === 1, `Template ${template} is not header-only`);
 }
 
-const skill = await fs.readFile(path.join(root, 'skill', 'rice-fish-snail-flows', 'SKILL.md'), 'utf8');
+const skill = await fs.readFile(path.join(root, 'skills', 'rice-fish-snail-flows', 'SKILL.md'), 'utf8');
 assert(skill.includes('name: rice-fish-snail-flows'), 'Skill frontmatter name missing');
 assert(!skill.includes('TODO'), 'Skill still contains TODO');
 

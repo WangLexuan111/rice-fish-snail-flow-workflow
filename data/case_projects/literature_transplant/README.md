@@ -9,7 +9,7 @@ This is a workflow test case assembled from reported literature values. It is no
 Run:
 
 ```powershell
-Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+Rscript skills/rice-fish-snail-flows/scripts/analyze_flows.R `
   --flows data/case_projects/literature_transplant/flow_records.csv `
   --energy data/case_projects/literature_transplant/energy_records.csv `
   --out outputs/literature-transplant-case

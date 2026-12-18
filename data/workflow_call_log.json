@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T16:05:00Z",
+  "generated_at_utc": "2026-12-18T16:25:00Z",
   "environment": {
     "r_version": "4.6.2",
     "microeco_version": "2.5.0",
@@ -17,7 +17,7 @@
       "result": "Tutorial, package, Nature Protocols code, network protocol and meconetcomp were pinned locally."
     },
     {
-      "call": "quick_validate.py skill/rice-fish-snail-flows",
+      "call": "quick_validate.py skills/rice-fish-snail-flows",
       "status": "passed",
       "result": "Skill is valid."
     },
@@ -112,6 +112,16 @@
       "call": "Edge headless synthetic-field validation",
       "status": "passed",
       "result": "Both charts, four conclusion cards and SYNTHETIC warning labels rendered without runtime errors; the page states the synthetic data cannot be used as scientific evidence."
+    },
+    {
+      "call": "canonical repository SKILL migration",
+      "status": "passed",
+      "result": "Moved the custom SKILL to skills/rice-fish-snail-flows and updated commands, validator, publisher allow-list and site links."
+    },
+    {
+      "call": "analysis-output-contract reference",
+      "status": "passed",
+      "result": "Added explicit input gates, processing steps, figure rules, quality gates and output filenames to the SKILL."
     }
   ]
 }

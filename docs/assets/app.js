@@ -1222,7 +1222,7 @@
       $("#statMicrobiome").textContent = projectStatus.project_microbiome_tables_found ? "已发现" : "未发现";
       if (!projectStatus.project_raw_data_found) {
         $("#statusExplanation").textContent =
-          "已按请求生成并上传可复现的合成演示田块：稻鱼与稻螺各 3 个重复小区，共 120 条物质流和 48 条能量流记录。它会产生演示性统计结论，但数据与页面均明确标注为合成、非真实试验。";
+          "仓库已分析 7 篇研究的 238 条已发表数值，覆盖能量算术审计、稻—螺—小龙虾土壤/微生物均值差、稻鱼产量阈值与物种生长；文献移植案例和合成田块作为独立可执行演示保留，其中合成数据不具备科研证据效力。";
       }
 
       renderLiteratureCategories();

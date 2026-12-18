@@ -8,7 +8,7 @@ Run:
 
 ```powershell
 node scripts/generate_synthetic_field.mjs
-Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+Rscript skills/rice-fish-snail-flows/scripts/analyze_flows.R `
   --flows data/case_projects/synthetic_field/flow_records.csv `
   --energy data/case_projects/synthetic_field/energy_records.csv `
   --out outputs/synthetic-field-case

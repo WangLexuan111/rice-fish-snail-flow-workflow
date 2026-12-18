@@ -1,17 +1,17 @@
 {
-  "built_at_utc": "2026-12-18T15:53:11.489Z",
+  "built_at_utc": "2026-12-18T16:00:54.245Z",
   "files": {
     "docs/index.html": {
-      "bytes": 36621,
-      "sha256": "5b5df387f65cb6288b143b2e4b0e9a1166b3d27bbc42c8c35baabcad4bd28ea6"
+      "bytes": 36652,
+      "sha256": "1049275145d5cac87711829d62ad8642c9113da480a71f95f96264c5b789d381"
     },
     "docs/assets/styles.css": {
       "bytes": 23554,
       "sha256": "fca50cf3817144eb766b9fe0b1b7f40b444189def4c2dd4a01d2ec2cd56931eb"
     },
     "docs/assets/app.js": {
-      "bytes": 67297,
-      "sha256": "6cef72264fce5769c1e44248cc07c82747d1cee3a8c1554195e69b7760cc42a0"
+      "bytes": 67336,
+      "sha256": "0fbf7cf2399f4f8f07b86349ef0435a00c7756fd28c6cc2fd1ac7ef441d17b1d"
     },
     "docs/data/literature.json": {
       "bytes": 24748,
@@ -58,8 +58,8 @@
       "sha256": "7586f19bc3d2bd222ed40320ac399d7e85a8c9aec9912e35c7d9efdd0267a165"
     },
     "docs/data/workflow_call_log.json": {
-      "bytes": 5350,
-      "sha256": "e7552ce03c38f6063632ea1e53a8b7bdaec79126ee0fab0fe7a1e0c3109f309d"
+      "bytes": 5805,
+      "sha256": "938cec4f33adef41ae9a15b86ec30eae6ddc0953bd67cddd426b5f8e5ca62fa9"
     },
     "docs/figures/microeco_shannon.png": {
       "bytes": 14024,

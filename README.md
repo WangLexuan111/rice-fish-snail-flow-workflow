@@ -85,7 +85,7 @@ data/templates/                        空白数据模板，无虚构观测
 reports/analysis_report.md             可复现分析报告
 scripts/run_official_microeco_example.R 官方示例实测
 scripts/build_literature.mjs           从 DOI/OpenAlex 重建文献表
-skill/rice-fish-snail-flows/           自建 SKILL、参考与脚本
+skills/rice-fish-snail-flows/          自建 SKILL、参考与脚本
 docs/upstream/MICROECO_PROVENANCE.md   官方克隆与提交记录
 ```
 
@@ -96,7 +96,7 @@ docs/upstream/MICROECO_PROVENANCE.md   官方克隆与提交记录
 将实测数据保存为 `data/raw/flow_records.csv` 和/或 `data/raw/energy_records.csv`，字段参照 `data/templates/`。
 
 ```powershell
-Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+Rscript skills/rice-fish-snail-flows/scripts/analyze_flows.R `
   --flows data/raw/flow_records.csv `
   --energy data/raw/energy_records.csv `
   --out outputs/flow-analysis
@@ -109,7 +109,7 @@ Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
 将丰度表、样本表和分类表保存到 `data/raw/`，提供根据测序深度与设计确定的 `--depth`。
 
 ```powershell
-Rscript skill/rice-fish-snail-flows/scripts/microeco_pipeline.R `
+Rscript skills/rice-fish-snail-flows/scripts/microeco_pipeline.R `
   --otu data/raw/otu_table.csv `
   --sample data/raw/sample_table.csv `
   --tax data/raw/taxonomy_table.csv `
@@ -136,7 +136,7 @@ Rscript scripts/run_official_microeco_example.R
 
 ## SKILL
 
-入口为 [`skill/rice-fish-snail-flows/SKILL.md`](skill/rice-fish-snail-flows/SKILL.md)。它固定了边界、守恒、单位、统计独立单元、证据等级、小样本和 microeco 官方 API 约束，并已通过 `skill-creator` 的 `quick_validate.py`。
+入口为 [`skills/rice-fish-snail-flows/SKILL.md`](skills/rice-fish-snail-flows/SKILL.md)。它固定了边界、守恒、单位、统计独立单元、证据等级、小样本和 microeco 官方 API 约束，并已通过 `skill-creator` 的 `quick_validate.py`。
 
 ## 文献与软件
 
