@@ -1,0 +1,6 @@
+"study_id","system","input_MJ_ha","output_MJ_ha","eroi_output_over_input","net_MJ_ha","basis"
+"rahman2012_gher","prawn_fish",68861.57,6551.53,0.0951405842184545,-62310.04,"Recomputed from Table 2 itemized means"
+"rahman2012_gher","rice",8491.08,90121.09,10.6136192333602,81630.01,"Recomputed from Table 2 itemized means"
+"rahman2012_gher","gher_whole",77352.65,96672.62,1.24976481090176,19319.97,"Recomputed from Table 2 itemized means"
+"liu2019_rtf","RM",20289.44,77221.21,3.80598035234092,56931.77,"Recomputed from numbers reported in abstract"
+"liu2019_rtf","RTF",18889.63,82836.57,4.38529341231141,63946.94,"Recomputed from numbers reported in abstract"

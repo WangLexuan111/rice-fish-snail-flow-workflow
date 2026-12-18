@@ -1,0 +1,4 @@
+"entity","recomputed_input_MJ_ha","recomputed_output_MJ_ha","recomputed_eroi","recomputed_net_MJ_ha","reported_input_MJ_ha","reported_output_MJ_ha","reported_eroi","reported_net_MJ_ha","input_gap_reported_minus_recomputed","eroi_gap_reported_minus_recomputed","reported_output_over_reported_input","reported_ratio_rounding_consistent"
+"prawn_fish",68861.57,6551.53,0.0951405842184545,-62310.04,68861.56,6551.54,0.11,-62310.03,-0.0100000000093132,0.0148594157815455,0.0951407432535656,FALSE
+"rice",8491.08,90121.09,10.6136192333602,81630.01,9301.55,90121.09,10.19,80819.54,810.469999999999,-0.423619233360185,9.68882498078277,FALSE
+"gher_whole",77352.65,96672.62,1.24976481090176,19319.97,78163.11,96672.62,1.72,18509.91,810.460000000006,0.47023518909824,1.23680621203532,FALSE

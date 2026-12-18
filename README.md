@@ -8,6 +8,7 @@
 - 能量载体、净能量和边界明确的 EROI；
 - `microeco` 微生物组预处理、α/β 多样性和关联网络接口；
 - 34 条经 DOI/OpenAlex 元数据核验的文献与软件文档；
+- 从 7 篇文献的正文、表格和补充材料录入的 238 条可追溯数值及其再分析；
 - 自建 Codex SKILL、分析脚本、空白字段模板、官方示例验证和调用记录。
 
 ## 当前数据状态
@@ -18,6 +19,23 @@
 2. 分析脚本在输入缺失或模板只有表头时拒绝生成结果；
 3. 页面中的统计图明确来自 R 包 `microeco` 随包官方示例，只用于软件验证；
 4. `data/literature_search_log.json` 记录检索式与原始命中数；这是定向检索，不是完整系统综述。
+
+## 文献数据录入与再分析
+
+用户明确要求输入文献中出现的数值后，新增 `data/literature_inputs/`：
+
+- 238 条长表记录、7 篇研究、DOI、表号/摘要位置、单位、均值、SD/SE、`n`、显著性字母和质量标记；
+- 只转录文字或表格明确给出的数字，没有从图估数；
+- `scripts/analyze_literature_inputs.R` 重新计算能效比、处理均值差、阈值关系与探索性物种相关，输出在 `outputs/literature-analysis/`。
+
+主要发现：
+
+1. 两篇能量论文共 5 个报道能效比均不能由同表输入与输出精确复现。Rahman & Barmon 表 2 水稻分项输入合计 8,491.08 MJ ha⁻¹，比表 3 报道值低 810.47；按分项重算整个 gher 的 EROI 为 1.25，而表 3 报道 1.72。原始值和审计差异均保留。
+2. Wu et al. 稻—螺—小龙虾系统中，R-S-C 相对传统施肥稻作 TR 的原文显著差异包括 MBC +113.6%、MBC/MBP +306.7%、过氧化物酶 +316.7%、速效磷 -89.1%、速效钾 -71.5% 与 PLFA α 多样性下降；该研究每组仅 3 个地块，且系统包含小龙虾，不能外推为纯稻螺因果效应。
+3. Hu et al. 五种强化稻鱼模式的报道产量均值约为各自水稻不减产阈值的 46.1%-85.5%，但仍有 15%-36% 的农场出现稻谷减产，说明阈值模型不是保证线。
+4. 2025 综述的 7 个可用物种汇总值中，鱼密度与终末体重或稻谷产量没有显著探索性单调相关；极端密度按印刷值保留并从敏感性相关中排除。
+
+网页 [“文献数据再分析”](https://wanglexuan111.github.io/rice-fish-snail-flow-workflow/#literature-data) 已加入可交互的能量审计、土壤/微生物效应与稻鱼生长图。
 
 ## microeco 官方示例实测
 
@@ -34,6 +52,7 @@
 ```text
 docs/                                  GitHub Pages 网站与交互数据
 data/literature.json|csv               完整文献元数据与用途说明
+data/literature_inputs/                 从论文表格录入的长表数据与来源哈希
 data/templates/                        空白数据模板，无虚构观测
 reports/analysis_report.md             可复现分析报告
 scripts/run_official_microeco_example.R 官方示例实测
@@ -76,6 +95,8 @@ Rscript skill/rice-fish-snail-flows/scripts/microeco_pipeline.R `
 
 ```powershell
 node scripts/build_literature.mjs
+node scripts/build_literature_inputs.mjs
+Rscript scripts/analyze_literature_inputs.R
 node scripts/build_site_data.mjs
 ```
 

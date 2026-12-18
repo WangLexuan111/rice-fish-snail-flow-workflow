@@ -1,0 +1,29 @@
+"enterprise","flow","item","value_MJ_ha","share_percent"
+"prawn_fish","energy_input","Fish meal",26353.93,38.2708817123978
+"prawn_fish","energy_input","Male labour",12144.57,17.6362084105837
+"prawn_fish","energy_input","Broken rice",7930.04,11.5159151904321
+"prawn_fish","energy_input","Pulses",7248.91,10.5267858400556
+"prawn_fish","energy_input","Meat of snail",5761.79,8.36720684701205
+"prawn_fish","energy_input","Wheat bran",4887.8,7.09800836664049
+"prawn_fish","energy_input","Flattened rice",1617.45,2.34884275801438
+"prawn_fish","energy_input","Oilcake",1584.25,2.30063009019399
+"prawn_fish","energy_input","Female labour",1060.3,1.53975577379371
+"prawn_fish","energy_input","Fish fingerling",169.67,0.246392871960369
+"prawn_fish","energy_input","Vermicelli",91.15,0.132367008187586
+"prawn_fish","energy_input","Egg",10.81,0.0156981608174196
+"prawn_fish","energy_input","Prawn fingerling",0.9,0.00130696991079349
+"prawn_fish","energy_output","Prawn",5252.7,80.1751651904212
+"prawn_fish","energy_output","Fish",1298.83,19.8248348095788
+"rice","energy_input","Irrigation (diesel)",2851.59,33.5833604205825
+"rice","energy_input","Nitrogen (N)",2509,29.5486557658154
+"rice","energy_input","Power tiller (land preparation)",900.98,10.6108999090811
+"rice","energy_input","Male labour",707.33,8.33027129646641
+"rice","energy_input","Seed rice",707.06,8.32709148895076
+"rice","energy_input","P2O5",349.64,4.11773296212025
+"rice","energy_input","Pesticides",325.97,3.83896983658145
+"rice","energy_input","Female labour",114.73,1.35118265285452
+"rice","energy_input","K2O",24.3,0.286182676408655
+"rice","energy_input","Sulphur (S)",0.48,0.00565299113893639
+"rice","energy_output","HYV rice",59751.51,66.3013618676827
+"rice","energy_output","Rice bran",17556.83,19.4813777773882
+"rice","energy_output","Straw",12812.75,14.2172603549291

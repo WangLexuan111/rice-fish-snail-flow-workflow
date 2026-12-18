@@ -4,6 +4,9 @@
   "project_flow_observations": 0,
   "project_energy_observations": 0,
   "project_microbiome_tables_found": false,
+  "literature_derived_input_loaded": true,
+  "literature_derived_observations": 238,
+  "literature_derived_studies": 7,
   "search_scope": [
     "current project workspace (recursive)",
     "C:/Users/wlx13/Documents/Codex (CSV, TSV, XLSX, XLS, RDS, RData, BIOM and TXT files)"

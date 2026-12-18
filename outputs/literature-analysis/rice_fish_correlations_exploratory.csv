@@ -1,0 +1,5 @@
+"comparison","n","spearman_rho","p_value","note"
+"log10 fish density vs final weight (extreme density excluded)",7,-0.0540562477617335,0.908365282523996,"Exploratory species-level aggregate correlation; not causal."
+"log10 fish density vs rice yield (extreme density excluded)",6,0.257142857142857,0.622787172011662,"Exploratory species-level aggregate correlation; not causal."
+"fish trial duration vs final weight",7,0.0357142857142857,0.939408205471286,"Exploratory species-level aggregate correlation; not causal."
+"installation day vs weight gain",7,-0.25,0.588724448089683,"Exploratory species-level aggregate correlation; not causal."

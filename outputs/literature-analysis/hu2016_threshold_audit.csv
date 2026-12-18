@@ -1,0 +1,6 @@
+"system","fish_yield_below_threshold_t_ha","threshold_t_ha","farms_rice_yield_lower_percent","yield_as_percent_of_threshold","threshold_minus_reported_mean_t_ha"
+"rice-carp",0.97,2.106,15,46.0588793922127,1.136
+"rice-crab",0.387,0.657,29,58.9041095890411,0.27
+"rice-crayfish",1.437,1.681,36,85.4848304580607,0.244
+"rice-loach",1.097,1.582,27,69.3426042983565,0.485
+"rice-turtle",1.977,3.621,27,54.5981772990887,1.644

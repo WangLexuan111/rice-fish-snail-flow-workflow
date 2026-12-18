@@ -12,6 +12,7 @@ const literature = await readJson('data/literature.json');
 const siteLiterature = await readJson('docs/data/literature.json');
 const micro = await readJson('docs/data/microeco_official.json');
 const status = await readJson('data/project_status.json');
+const litAnalysis = await readJson('docs/data/literature_analysis.json');
 
 assert(literature.length === 34, `Expected 34 literature records, got ${literature.length}`);
 assert(siteLiterature.length === literature.length, 'Site literature count differs from source');
@@ -23,6 +24,14 @@ assert(micro.pcoa.length === 90, `Expected 90 PCoA rows, got ${micro.pcoa.length
 assert(micro.network.nodes.length === 319, `Expected 319 network nodes, got ${micro.network.nodes.length}`);
 assert(micro.network.edges.length === 1070, `Expected 1070 network edges, got ${micro.network.edges.length}`);
 assert(status.project_raw_data_found === false, 'Project data status unexpectedly changed; review the report before publishing');
+assert(litAnalysis.meta.rows === 238, `Expected 238 literature-derived rows, got ${litAnalysis.meta.rows}`);
+assert(litAnalysis.meta.studies === 7, `Expected 7 literature-derived studies, got ${litAnalysis.meta.studies}`);
+assert(litAnalysis.gher_energy_audit.length === 3, 'Expected three gher energy audit entities');
+assert(litAnalysis.rtf_energy_audit.length === 2, 'Expected two RTF/RM energy audit rows');
+assert(
+  litAnalysis.gher_energy_audit.every((row) => row.reported_ratio_rounding_consistent === false),
+  'Unexpected gher energy ratio audit result'
+);
 
 for (const template of ['flow_records.csv', 'energy_records.csv', 'sample_table.csv', 'taxonomy_table.csv', 'otu_table.csv']) {
   const text = await fs.readFile(path.join(root, 'data', 'templates', template), 'utf8');

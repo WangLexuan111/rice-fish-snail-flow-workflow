@@ -1,0 +1,9 @@
+{
+  "generated_at_utc": "2026-12-18 15:11:36 UTC",
+  "r_version": "R version 4.6.2 (2026-10-29 ucrt)",
+  "input_md5": "304943983e0c3f5c9f71006e0941732f",
+  "input_rows": 238,
+  "studies": ["fernandez2025_review", "hu2016_srep", "liu2019_rtf", "nakanishi2014_snail", "rahman2012_gher", "wu2024_rsc", "zhou2022_snail"],
+  "outputs": ["analysis_manifest.json", "energy_resource_summary.csv", "gher_energy_audit.csv", "gher_energy_composition.csv", "hu2016_threshold_audit.csv", "literature_quality_audit.csv", "rice_fish_correlations_exploratory.csv", "rice_fish_species_performance.csv", "rsc_soil_effects.csv", "rsc_soil_effects_ranked.csv", "rtf_energy_audit.csv", "snail_gut_microbiome_contrasts.csv", "snail_population_context.csv"],
+  "site_json": "docs/data/literature_analysis.json"
+}

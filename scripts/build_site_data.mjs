@@ -17,11 +17,24 @@ for (const name of copies) {
   await fs.copyFile(path.join(dataDir, name), path.join(docsData, name));
 }
 
+const literatureInputs = [
+  'literature_observations.csv',
+  'literature_observations.json',
+  'variable_dictionary.csv',
+  'source_evidence.json',
+  'README.md'
+];
+for (const name of literatureInputs) {
+  await fs.copyFile(path.join(dataDir, 'literature_inputs', name), path.join(docsData, name));
+}
+
 const required = [
   'docs/index.html',
   'docs/assets/styles.css',
   'docs/assets/app.js',
   'docs/data/literature.json',
+  'docs/data/literature_analysis.json',
+  'docs/data/literature_observations.csv',
   'docs/data/microeco_official.json',
   'docs/data/project_status.json',
   'docs/data/workflow_call_log.json',

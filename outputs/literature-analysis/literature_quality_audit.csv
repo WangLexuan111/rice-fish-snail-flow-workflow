@@ -1,0 +1,8 @@
+"study_id","doi","rows","domain_count","aggregation_levels","flagged_rows","quality_flags"
+"fernandez2025_review","10.1155/are/4029275",62,1,"species_level_literature_summary",7,"extreme_density_as_printed"
+"hu2016_srep","10.1038/srep28728",27,1,"reported_survey_summary",0,""
+"liu2019_rtf","10.1080/21683565.2018.1510870",8,1,"reported_system_summary",0,""
+"nakanishi2014_snail","10.1093/mollus/eyu054",3,1,"paddy_summary_n32",0,""
+"rahman2012_gher","10.1016/j.energy.2012.04.027",46,2,"survey_mean_n90; reported_summary_n90",19,"category_sum_below_reported_total; internal_arithmetic_inconsistency; exceeds_itemized_sum; exceeds_itemized_input_difference"
+"wu2024_rsc","10.3390/agriculture14122133",84,4,"plot_mean_n3",0,""
+"zhou2022_snail","10.7717/peerj.13042",8,1,"reported_group_summary",0,""

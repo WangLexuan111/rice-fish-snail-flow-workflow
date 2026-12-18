@@ -1,33 +1,41 @@
 {
-  "built_at_utc": "2026-12-18T14:40:45.302Z",
+  "built_at_utc": "2026-12-18T15:17:06.639Z",
   "files": {
     "docs/index.html": {
-      "bytes": 22504,
-      "sha256": "3dac7ef170cd7820f39f7832e80856ba1ce099f085d66489887b7c3e944b3f57"
+      "bytes": 28670,
+      "sha256": "1a6109fa9ad79a41d576a39c67f7dcca30ae524c1f4d22c7c9c2223b07480781"
     },
     "docs/assets/styles.css": {
-      "bytes": 20648,
-      "sha256": "ec590f767a3a41d0abe7b2ffa5bbe7f3777bc5e539783b950d65dd1de3edc468"
+      "bytes": 21453,
+      "sha256": "525422f3f80bcd61e59f9b4fe7e05b07639a74ebf708ca618ad27199427a14d4"
     },
     "docs/assets/app.js": {
-      "bytes": 32370,
-      "sha256": "00a2c93520cc8c122c5fd9cc5b4663825f0f8696402a55442925d8a78d37db32"
+      "bytes": 49551,
+      "sha256": "c196d300e9f015b63d558e77ef59f8a905a7c61f7a65f54eca921af5076de5d1"
     },
     "docs/data/literature.json": {
       "bytes": 24748,
       "sha256": "99ab33317613e08842f66e0c48d57797945719cf6e74b4140082f0857b3c1e53"
+    },
+    "docs/data/literature_analysis.json": {
+      "bytes": 51435,
+      "sha256": "28888dd5268a0c879f35be9b2ea10953388c12cf7016410fb772c04a64620e07"
+    },
+    "docs/data/literature_observations.csv": {
+      "bytes": 104542,
+      "sha256": "78e6706f83404ed76f516998edc004e0a941d39d6974dcdd2854d52693034398"
     },
     "docs/data/microeco_official.json": {
       "bytes": 480151,
       "sha256": "d5a45e37faef0bc7f0774be798595c21a450850b065c651761073d7aab17b9a9"
     },
     "docs/data/project_status.json": {
-      "bytes": 1028,
-      "sha256": "be097f010237353ebaa2663d5ca7e9d3dc65348962a0df1c1174a08d3ac8552d"
+      "bytes": 1148,
+      "sha256": "afbf6bff2f44bed041e4d41541f1db4ea883af966f642306e1b276e8c344effb"
     },
     "docs/data/workflow_call_log.json": {
-      "bytes": 2363,
-      "sha256": "4b4fa975930f0ee6fe8876c0bfaf89262f20c755aedacbe79afd2f6be9069bdd"
+      "bytes": 3230,
+      "sha256": "75e07a995a9d60bbe92031e3ad52aeb0d9a65dcdb45a0308c9714dad543bfa80"
     },
     "docs/figures/microeco_shannon.png": {
       "bytes": 14024,

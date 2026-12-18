@@ -30,6 +30,10 @@ Use this workflow to produce an auditable analysis from plot-level field records
 3. State how multiple outcomes were adjusted. A non-significant result is not evidence of no effect.
 4. Use [evidence-rules.md](references/evidence-rules.md) before writing conclusions. Mechanistic explanations are hypotheses unless the design separates them. Correlation between microbial abundance and a nutrient flow does not prove that the microbe caused the flow.
 
+## Literature-reported data
+
+When project measurements are unavailable but the user asks to analyze values reported in papers, read [literature-data-extraction.md](references/literature-data-extraction.md). Transcribe only numbers printed in text, tables, or supplements; preserve DOI, table/page locator, unit, statistic, dispersion, `n`, aggregation level, and reported significance. Keep reported indicators and recomputed indicators in separate fields, flag arithmetic inconsistencies without correcting them silently, and never describe published means as raw project replicates.
+
 ## Microeco analysis
 
 Use [microeco-official-apis.md](references/microeco-official-apis.md) only after reading the upstream tutorial or protocol version being used. The API below is verified against the pinned upstream documents listed there.

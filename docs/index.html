@@ -19,6 +19,7 @@
       <a href="#status">证据状态</a>
       <a href="#design">系统边界</a>
       <a href="#data">数据接口</a>
+      <a href="#literature-data">文献再分析</a>
       <a href="#literature">文献</a>
       <a href="#microeco">microeco</a>
       <a href="#reproduce">复现</a>
@@ -44,6 +45,7 @@
         <hr>
         <dl class="compact-list">
           <div><dt>官方 microeco 示例</dt><dd id="heroMicroSamples">90 样本</dd></div>
+          <div><dt>已录入文献观测</dt><dd id="heroLiteratureRows">238 条</dd></div>
           <div><dt>核验文献记录</dt><dd id="heroLiterature">34 条</dd></div>
           <div><dt>microeco 实测版本</dt><dd id="heroMicroVersion">2.5.0</dd></div>
         </dl>
@@ -196,6 +198,111 @@
       </div>
     </section>
 
+    <section id="literature-data" class="section-wrap section-block literature-data-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02B / 文献数据再分析</p>
+          <h2>把论文表格变成可审计的输入，而不是截图估数</h2>
+        </div>
+        <p>已从 7 篇文献的正文、表格或补充材料录入 238 条数值，保留 DOI、表号、单位、离散度、样本量与原文显著性字母。分析单位仍是“已发表均值”，不能冒充原始地块观测。</p>
+      </div>
+
+      <div class="verification-warning literature-data-warning" role="note">
+        <strong>数据边界</strong>
+        <span>闭源论文仅在摘要明确给出数值时录入；没有从图形估读。论文内部的能效比值与输入/输出不一致时，原始数字和论文比值均保留，并由脚本公开复核。</span>
+      </div>
+
+      <div class="stat-grid literature-stat-grid">
+        <article class="stat-card">
+          <span class="stat-label">文献录入记录</span>
+          <strong id="litRowsStat">238</strong>
+          <small>长表记录，JSON/CSV 可下载</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">覆盖研究</span>
+          <strong id="litStudiesStat">7</strong>
+          <small>稻鱼、稻螺、能量与土壤菌群</small>
+        </article>
+        <article class="stat-card audit-card">
+          <span class="stat-label">能效比审计</span>
+          <strong id="litRatioAudit">5 / 5</strong>
+          <small>报道比值与同表输入/输出不一致</small>
+        </article>
+        <article class="stat-card verified">
+          <span class="stat-label">R-S-C vs TR</span>
+          <strong id="litHeadlineEffect">+113.6%</strong>
+          <small>微生物生物量碳 MBC，原文字母显著</small>
+        </article>
+      </div>
+
+      <div class="chart-tabs" role="tablist" aria-label="文献数据再分析图">
+        <button type="button" role="tab" id="lit-tab-energy" aria-controls="lit-panel-energy" aria-selected="true">能量流审计</button>
+        <button type="button" role="tab" id="lit-tab-soil" aria-controls="lit-panel-soil" aria-selected="false">稻螺系统土壤与微生物</button>
+        <button type="button" role="tab" id="lit-tab-fish" aria-controls="lit-panel-fish" aria-selected="false">稻鱼产量与生长</button>
+      </div>
+
+      <div id="lit-panel-energy" class="chart-panel" role="tabpanel" aria-labelledby="lit-tab-energy">
+        <div class="chart-layout">
+          <div><div id="energyAuditChart" class="chart-host" role="img" aria-label="稻虾鱼系统能效比复核图"></div></div>
+          <aside class="chart-readout">
+            <p class="eyebrow">同一张表的算术复核</p>
+            <h3>报道 EROI 不能直接照抄</h3>
+            <p id="energyAuditText"></p>
+            <dl class="metric-list" id="energyAuditMetrics"></dl>
+            <p class="fine-print">“重算”是输出分项之和除以输入分项之和；仅为对论文表格的审计，不代表修正作者原始数据。</p>
+          </aside>
+        </div>
+        <div class="data-download-row">
+          <a href="data/literature_observations.csv">下载 238 条文献输入 CSV</a>
+          <a href="data/variable_dictionary.csv">变量与单位字典</a>
+          <a href="data/source_evidence.json">来源与哈希</a>
+        </div>
+      </div>
+
+      <div id="lit-panel-soil" class="chart-panel" role="tabpanel" aria-labelledby="lit-tab-soil" hidden>
+        <div class="chart-controls">
+          <label>对照组
+            <select id="soilReference">
+              <option value="TR">TR：传统施肥稻作</option>
+              <option value="CK">CK：不施肥单作稻</option>
+            </select>
+          </label>
+          <label>指标类别
+            <select id="soilDomain">
+              <option value="all">全部类别</option>
+              <option value="soil_chemistry_stock_proxy">土壤化学与养分库</option>
+              <option value="microbial_biomass_pool">微生物生物量</option>
+              <option value="soil_enzyme_activity">土壤酶活性</option>
+              <option value="microbial_diversity_plfa">PLFA α 多样性</option>
+            </select>
+          </label>
+        </div>
+        <div class="chart-layout">
+          <div><div id="soilEffectChart" class="chart-host tall-chart" role="img" aria-label="稻螺小龙虾系统相对对照组的百分比变化"></div></div>
+          <aside class="chart-readout">
+            <p class="eyebrow">处理均值差</p>
+            <h3>R-S-C 的增减模式</h3>
+            <p id="soilEffectText"></p>
+            <ul class="plain-evidence-list" id="soilEffectHighlights"></ul>
+            <p class="fine-print">百分比由论文均值计算；星号表示原文显著性字母不同。每组仅 n=3 个地块，效应量仅作证据综合，不替代原始数据检验。</p>
+          </aside>
+        </div>
+      </div>
+
+      <div id="lit-panel-fish" class="chart-panel" role="tabpanel" aria-labelledby="lit-tab-fish" hidden>
+        <div class="chart-layout">
+          <div><div id="fishScatterChart" class="chart-host" role="img" aria-label="稻鱼物种密度与终末体重关系"></div></div>
+          <aside class="chart-readout">
+            <p class="eyebrow">物种层面证据综合</p>
+            <h3>生长、密度与产量</h3>
+            <p id="fishReadoutText"></p>
+            <div id="fishThresholdTable" class="mini-table"></div>
+            <p class="fine-print">散点仅 7 个物种汇总值；极端密度 5,160,000 fish ha⁻¹ 作为敏感性排除项保留在原始输入中，不进入相关分析。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section id="literature" class="section-wrap section-block">
       <div class="section-heading">
         <div>
@@ -332,9 +439,9 @@
           <p id="conclusionNetwork">官方示例网络有 319 个节点、1070 条边与 20 个模块；这些是相关结构。科学解释必须回到实验设计，不能当作田块养分流边。</p>
         </article>
         <article class="conclusion-card wide">
-          <span class="evidence-tag literature">文献综合</span>
-          <h3>稻鱼证据较丰富，稻螺物质—能量流仍是明确缺口</h3>
-          <p>稻鱼研究已覆盖产量、氮损失、磷—微生物机制、温室气体和近邻系统能量评价；稻螺文献主要集中于螺生态、稻作表现、肠道/土壤菌群及入侵种风险。它们支持机制假设和指标选择，但不足以替代您项目中的实测输入、产品、损失和库存变化。</p>
+          <span class="evidence-tag literature">文献数据再分析</span>
+          <h3>五篇能效比值需先审计，稻螺土壤差异不能越界成因果</h3>
+          <p>两篇能量论文的 5 个报道能效比都无法由同表输入/输出复现，因此不能把 1.72 或 5.17 直接当作已闭合 EROI。稻—螺—小龙虾试验中，MBC、MBC/MBP 和过氧化物酶较高，速效磷/钾与 PLFA α 多样性较低，但每组仅 3 个地块且系统包含小龙虾。稻鱼密度与生长的物种汇总相关均不显著。上述结果支持后续假设和指标选择，不能替代项目实测输入、产品、损失和库存变化。</p>
         </article>
       </div>
     </section>

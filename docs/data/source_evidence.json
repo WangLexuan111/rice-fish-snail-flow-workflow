@@ -1,0 +1,50 @@
+{
+  "retrieved_on": "2026-12-18",
+  "downloaded_evidence": [
+    {
+      "study_id": "hu2016_srep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4923892/",
+      "local_snapshot": "work/literature-sources/hu2016-pmc.html",
+      "sha256": "1c693a6e0b872eb2ba15962ae66348029f99d438e3f95bc0dfc920f5bc6ea509"
+    },
+    {
+      "study_id": "hu2016_srep",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fsrep28728/MediaObjects/41598_2016_BFsrep28728_MOESM1_ESM.pdf",
+      "local_snapshot": "work/literature-sources/hu2016-supp.pdf",
+      "sha256": "943c915ef6f4c16d9d50c651506a7d6e9fffaf0b9653eb85bf60f4ad824889b8"
+    },
+    {
+      "study_id": "rahman2012_gher",
+      "url": "https://centaur.reading.ac.uk/105914/1/EnergyJ-Manuscript-Gher%20energy-2012-FINAL.pdf",
+      "local_snapshot": "work/literature-sources/gher2012.pdf",
+      "sha256": "24390bf285ddfe391e12024cfa78d32e9890e26785a20547ffca0de2bea73012"
+    },
+    {
+      "study_id": "wu2024_rsc",
+      "url": "https://www.mdpi.com/2077-0472/14/12/2133",
+      "local_snapshot": "work/literature-sources/ricesnailcrayfish2024.html",
+      "sha256": "0046b6a7ce96aaa3a9c2ca2a6431a89edc4b32b8b63f90117ec31586d1bf7d06"
+    },
+    {
+      "study_id": "fernandez2025_review",
+      "url": "https://repositorio.unach.edu.pe/server/api/core/bitstreams/e089f798-2577-4dc1-b8ee-7ebfebfc17df/content",
+      "local_snapshot": "work/literature-sources/meta2025.pdf",
+      "sha256": "4a04db17af912613f2a3d51bf72cfb963d3d83639b70b79aaefaf87120c3aadb"
+    },
+    {
+      "study_id": "zhou2022_snail",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8916024/fullTextXML",
+      "local_snapshot": "work/literature-sources/peerj13042.xml",
+      "sha256": "b409e9df1f713a199037841c7adc2c87fcee0cb2e88b63585e5c91a26ce40d0a"
+    }
+  ],
+  "abstract_extraction": {
+    "source": "OpenAlex Works API abstract_inverted_index reconstructed in original word order",
+    "local_snapshot": "work/literature-extracted/abstracts.txt",
+    "sha256": "67493d0586cbe7c7766bca38ec4c79ae9cd1ea2a75e0592d7ea94744556a775",
+    "studies_used": [
+      "liu2019_rtf",
+      "nakanishi2014_snail"
+    ]
+  }
+}

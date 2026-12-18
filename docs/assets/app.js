@@ -13,6 +13,10 @@
     literatureCategory: "全部",
     literatureQuery: "",
     micro: null,
+    litAnalysis: null,
+    litTab: "energy",
+    soilReference: "TR",
+    soilDomain: "all",
     activeTab: "alpha",
     alphaMetric: "Shannon",
     alphaGroups: new Set(),
@@ -543,6 +547,292 @@
     });
   }
 
+  function updateLiteratureDynamics() {
+    const lit = state.litAnalysis;
+    const failedGher = lit.gher_energy_audit.filter((row) => !row.reported_ratio_rounding_consistent).length;
+    const failedRtf = lit.rtf_energy_audit.filter((row) => !row.reported_ratio_rounding_consistent).length;
+    const totalAudited = lit.gher_energy_audit.length + lit.rtf_energy_audit.length;
+    $("#litRatioAudit").textContent = `${failedGher + failedRtf} / ${totalAudited}`;
+
+    const mbc = lit.rsc_soil_effects.find((row) => row.variable === "MBC" && row.reference === "TR");
+    if (mbc) $("#litHeadlineEffect").textContent = `${mbc.percent_change >= 0 ? "+" : ""}${Number(mbc.percent_change).toFixed(1)}%`;
+
+    const gherWhole = lit.gher_energy_audit.find((row) => row.entity === "gher_whole");
+    const gherRice = lit.gher_energy_audit.find((row) => row.entity === "rice");
+    $("#energyAuditText").textContent =
+      `按表 2 分项重算，整个 gher 的 EROI 为 ${Number(gherWhole.recomputed_eroi).toFixed(2)}，而表 3 报道 ${Number(gherWhole.reported_eroi).toFixed(2)}。水稻分项输入比表 3 少 ${fmt.format(Number(gherRice.input_gap_reported_minus_recomputed))} MJ ha⁻¹。两篇论文共 5 个能效比均无法由同表输入与输出复现。`;
+    const metrics = $("#energyAuditMetrics");
+    clearElement(metrics);
+    const rtfText = state.litAnalysis.rtf_energy_audit
+      .map((row) => `${row.system}：重算 ${Number(row.recomputed_ratio).toFixed(2)} / 报道 ${Number(row.reported_ratio).toFixed(2)}`)
+      .join("；");
+    [
+      ["gher 作物输入缺口", `${fmt.format(Number(gherRice.input_gap_reported_minus_recomputed))} MJ ha⁻¹`],
+      ["gher 重算 EROI", Number(gherWhole.recomputed_eroi).toFixed(2)],
+      ["gher 报道 EROI", Number(gherWhole.reported_eroi).toFixed(2)],
+      ["RTF / RM 复核", rtfText]
+    ].forEach(([label, value]) => {
+      metrics.appendChild(create("dt", "", label));
+      metrics.appendChild(create("dd", "", value));
+    });
+    updateSoilReadout();
+    drawEnergyAudit();
+    drawSoilEffects();
+    drawFishScatter();
+    updateFishReadout();
+  }
+
+  function drawEnergyAudit() {
+    const host = $("#energyAuditChart");
+    const { svg, width, height } = chartFrame(host, 410);
+    const rows = state.litAnalysis.gher_energy_audit;
+    const margin = { left: 64, right: 24, top: 54, bottom: 58 };
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+    const maxValue = Math.max(...rows.flatMap((row) => [Number(row.recomputed_eroi), Number(row.reported_eroi)]));
+    const yScale = linearScale([0, maxValue * 1.14], [margin.top + innerHeight, margin.top]);
+    const xGroups = rows.map((row) => row.entity);
+    const band = innerWidth / xGroups.length;
+    svg.appendChild(svgEl("title", { id: "chartTitle" }, "稻虾鱼系统 Table 2 重算与 Table 3 报道 EROI 对比"));
+    const labels = { prawn_fish: "稻虾鱼分项", rice: "水稻分项", gher_whole: "整个 gher" };
+
+    for (let i = 0; i <= 4; i += 1) {
+      const value = (maxValue * 1.14 * i) / 4;
+      const y = yScale(value);
+      svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: y, y2: y, class: "grid-line" }));
+      svg.appendChild(svgEl("text", { x: margin.left - 8, y: y + 4, "text-anchor": "end", class: "axis-label" }, fmt.format(value)));
+    }
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left, y1: margin.top, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: margin.top + innerHeight, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("text", { x: 16, y: margin.top + innerHeight / 2, transform: `rotate(-90 16 ${margin.top + innerHeight / 2})`, "text-anchor": "middle", class: "axis-label" }, "EROI（output / input）"));
+
+    const series = [
+      ["重算", "recomputed_eroi", "var(--teal)"],
+      ["论文报道", "reported_eroi", "var(--rust)"]
+    ];
+    let legendX = margin.left;
+    series.forEach(([label, , color]) => {
+      svg.appendChild(svgEl("rect", { x: legendX, y: 17, width: 12, height: 12, rx: 2, style: `fill:${color}` }));
+      svg.appendChild(svgEl("text", { x: legendX + 18, y: 28 }, label));
+      legendX += label.length * 14 + 45;
+    });
+
+    rows.forEach((row, index) => {
+      const center = margin.left + band * (index + 0.5);
+      const barWidth = Math.min(46, band * 0.27);
+      series.forEach(([label, key, color], seriesIndex) => {
+        const value = Number(row[key]);
+        const x = center + (seriesIndex === 0 ? -barWidth - 2 : 2);
+        const y = yScale(value);
+        const bar = svgEl("rect", {
+          x, y, width: barWidth, height: Math.max(1, yScale(0) - y), rx: 3, style: `fill:${color}`
+        });
+        bar.appendChild(svgEl("title", {}, `${labels[row.entity]} · ${label} EROI ${value.toFixed(3)}`));
+        svg.appendChild(bar);
+        svg.appendChild(svgEl("text", { x: x + barWidth / 2, y: y - 6, "text-anchor": "middle", class: "axis-label" }, value.toFixed(2)));
+      });
+      svg.appendChild(svgEl("text", { x: center, y: margin.top + innerHeight + 24, "text-anchor": "middle" }, labels[row.entity]));
+    });
+  }
+
+  function filteredSoilEffects() {
+    const lit = state.litAnalysis;
+    return lit.rsc_soil_effects
+      .filter((row) => row.reference === state.soilReference)
+      .filter((row) => state.soilDomain === "all" || row.domain === state.soilDomain)
+      .sort((a, b) => Math.abs(Number(b.percent_change)) - Math.abs(Number(a.percent_change)))
+      .slice(0, 10);
+  }
+
+  function drawSoilEffects() {
+    const host = $("#soilEffectChart");
+    clearElement(host);
+    const rows = filteredSoilEffects();
+    const width = Math.max(360, Math.floor(host.clientWidth || 760));
+    const rowHeight = 42;
+    const height = Math.max(480, 84 + rows.length * rowHeight);
+    const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-labelledby": "chartTitle" });
+    host.appendChild(svg);
+    svg.appendChild(svgEl("title", { id: "chartTitle" }, `R-S-C 相对 ${state.soilReference} 的前十项百分比变化`));
+    const margin = { left: Math.min(190, width * 0.34), right: 52, top: 38, bottom: 38 };
+    const innerWidth = width - margin.left - margin.right;
+    const maxAbs = Math.max(10, ...rows.map((row) => Math.abs(Number(row.percent_change))));
+    const xScale = linearScale([-maxAbs * 1.12, maxAbs * 1.12], [margin.left, margin.left + innerWidth]);
+    const zeroX = xScale(0);
+
+    [-1, -0.5, 0, 0.5, 1].forEach((fraction) => {
+      const xValue = maxAbs * 1.12 * fraction;
+      const x = xScale(xValue);
+      svg.appendChild(svgEl("line", {
+        x1: x, x2: x, y1: margin.top, y2: height - margin.bottom,
+        class: fraction === 0 ? "axis-line" : "grid-line"
+      }));
+      svg.appendChild(svgEl("text", { x, y: height - 13, "text-anchor": "middle", class: "axis-label" }, `${xValue > 0 ? "+" : ""}${fmt.format(xValue)}%`));
+    });
+    rows.forEach((row, index) => {
+      const value = Number(row.percent_change);
+      const y = margin.top + index * rowHeight;
+      const barY = y + 7;
+      const barHeight = 20;
+      const x = xScale(value);
+      svg.appendChild(svgEl("text", { x: margin.left - 10, y: y + 22, "text-anchor": "end", class: "axis-label" }, row.item));
+      const bar = svgEl("rect", {
+        x: Math.min(zeroX, x), y: barY, width: Math.max(1, Math.abs(x - zeroX)), height: barHeight,
+        rx: 3, class: value >= 0 ? "bar-positive" : "bar-negative"
+      });
+      bar.appendChild(svgEl("title", {}, `${row.item}：${value >= 0 ? "+" : ""}${value.toFixed(1)}%；原文显著性字母 ${row.rsc_letter} vs ${row.reference_letter}`));
+      svg.appendChild(bar);
+      const labelX = value >= 0 ? x + 5 : x - 5;
+      svg.appendChild(svgEl("text", {
+        x: labelX, y: y + 22, "text-anchor": value >= 0 ? "start" : "end"
+      }, `${value >= 0 ? "+" : ""}${value.toFixed(1)}%${row.reported_letter_difference ? "*" : ""}`));
+    });
+  }
+
+  function updateSoilReadout() {
+    const lit = state.litAnalysis;
+    const all = lit.rsc_soil_effects.filter((row) => row.reference === state.soilReference);
+    const significant = all.filter((row) => row.reported_letter_difference);
+    const refLabel = state.soilReference === "TR" ? "传统施肥稻作 TR" : "不施肥单作稻 CK";
+    $("#soilEffectText").textContent =
+      `在 ${all.length} 个已报告指标中，R-S-C 与 ${refLabel} 有 ${significant.length} 个指标的原文显著性字母不同。下图按绝对百分比变化显示当前筛选的前十项；星号表示原文配对字母不同。`;
+    const host = $("#soilEffectHighlights");
+    clearElement(host);
+    const domainLabel = {
+      all: "全部类别",
+      soil_chemistry_stock_proxy: "土壤化学",
+      microbial_biomass_pool: "微生物生物量",
+      soil_enzyme_activity: "土壤酶",
+      microbial_diversity_plfa: "PLFA 多样性"
+    }[state.soilDomain];
+    const top = filteredSoilEffects().slice(0, 6);
+    top.forEach((row) => {
+      const value = Number(row.percent_change);
+      host.appendChild(create("li", "", `${row.item}：${value >= 0 ? "+" : ""}${value.toFixed(1)}%${row.reported_letter_difference ? "（原文字母不同）" : "（原文字母相同）"}`));
+    });
+    if (state.soilDomain === "all") {
+      const extra = document.createElement("li");
+      extra.textContent = `当前筛选：${domainLabel}；可切换指标类别查看完整分级。`;
+      host.appendChild(extra);
+    }
+  }
+
+  function drawFishScatter() {
+    const host = $("#fishScatterChart");
+    const { svg, width, height } = chartFrame(host, 440);
+    const rows = state.litAnalysis.rice_fish_species.filter((row) => !row.quality_flag && Number.isFinite(Number(row.rice_yield_kg_ha)));
+    const allValid = state.litAnalysis.rice_fish_species.filter((row) => !row.quality_flag);
+    const margin = { left: 68, right: 36, top: 36, bottom: 64 };
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+    const xValues = allValid.map((row) => Math.log10(Number(row.fish_density_ha)));
+    const yValues = allValid.map((row) => Number(row.final_weight_g));
+    const xScale = linearScale(paddedExtent(xValues, 0.12), [margin.left, margin.left + innerWidth]);
+    const yScale = linearScale(paddedExtent(yValues, 0.12), [margin.top + innerHeight, margin.top]);
+    svg.appendChild(svgEl("title", { id: "chartTitle" }, "文献物种汇总的鱼密度与终末体重散点图"));
+
+    for (let i = 0; i <= 4; i += 1) {
+      const yValue = yScale.domain[0] + ((yScale.domain[1] - yScale.domain[0]) * i) / 4;
+      const y = yScale(yValue);
+      svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: y, y2: y, class: "grid-line" }));
+      svg.appendChild(svgEl("text", { x: margin.left - 8, y: y + 4, "text-anchor": "end", class: "axis-label" }, fmt.format(yValue)));
+      const xLog = xScale.domain[0] + ((xScale.domain[1] - xScale.domain[0]) * i) / 4;
+      const x = xScale(xLog);
+      svg.appendChild(svgEl("line", { x1: x, x2: x, y1: margin.top, y2: margin.top + innerHeight, class: "grid-line" }));
+      svg.appendChild(svgEl("text", { x, y: margin.top + innerHeight + 23, "text-anchor": "middle", class: "axis-label" }, fmt.format(10 ** xLog)));
+    }
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left, y1: margin.top, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: margin.top + innerHeight, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("text", { x: margin.left + innerWidth / 2, y: height - 12, "text-anchor": "middle", class: "axis-label" }, "fish density (fish ha⁻¹, log scale)"));
+    svg.appendChild(svgEl("text", { x: 17, y: margin.top + innerHeight / 2, transform: `rotate(-90 17 ${margin.top + innerHeight / 2})`, "text-anchor": "middle", class: "axis-label" }, "final fish weight (g)"));
+
+    allValid.forEach((row) => {
+      const x = xScale(Math.log10(Number(row.fish_density_ha)));
+      const y = yScale(Number(row.final_weight_g));
+      const circle = svgEl("circle", { cx: x, cy: y, r: 6, style: "fill:var(--teal);opacity:.85;stroke:var(--surface);stroke-width:1.5" });
+      circle.appendChild(svgEl("title", {}, `${row.species} · density ${fmt.format(Number(row.fish_density_ha))} ha⁻¹ · final weight ${fmt.format(Number(row.final_weight_g))} g · rice yield ${row.rice_yield_kg_ha === null ? "ND" : fmt.format(Number(row.rice_yield_kg_ha)) + " kg ha⁻¹"}`));
+      svg.appendChild(circle);
+      const parts = String(row.species).split(" ");
+      const label = `${parts[0][0]}. ${parts.slice(1).join(" ")}`;
+      svg.appendChild(svgEl("text", { x: x + 9, y: y - 8, class: "axis-label" }, label));
+    });
+  }
+
+  function updateFishReadout() {
+    const lit = state.litAnalysis;
+    const corrDensityWeight = lit.rice_fish_correlations.find((row) => row.comparison.includes("final weight (extreme"));
+    const corrDensityRice = lit.rice_fish_correlations.find((row) => row.comparison.includes("rice yield"));
+    $("#fishReadoutText").textContent =
+      `排除极端密度后，密度与终末体重无显著单调相关（Spearman ρ=${Number(corrDensityWeight.spearman_rho).toFixed(2)}，p=${Number(corrDensityWeight.p_value).toFixed(3)}，${corrDensityWeight.n} 个物种）；密度与稻谷产量也无显著关联（ρ=${Number(corrDensityRice.spearman_rho).toFixed(2)}，p=${Number(corrDensityRice.p_value).toFixed(3)}，n=${corrDensityRice.n}）。这些是跨研究汇总的探索性相关。`;
+    const host = $("#fishThresholdTable");
+    clearElement(host);
+    const table = create("table");
+    const thead = create("thead");
+    const head = create("tr");
+    ["系统", "均值 / 阈值", "稻谷减产农场"].forEach((label) => head.appendChild(create("th", "", label)));
+    thead.appendChild(head);
+    table.appendChild(thead);
+    const tbody = create("tbody");
+    lit.hu_threshold_audit.forEach((row) => {
+      const tr = create("tr");
+      [
+        row.system,
+        `${Number(row.fish_yield_below_threshold_t_ha).toFixed(2)} / ${Number(row.threshold_t_ha).toFixed(2)} t ha⁻¹`,
+        `${Number(row.farms_rice_yield_lower_percent).toFixed(0)}%`
+      ].forEach((value) => tr.appendChild(create("td", "", value)));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    host.appendChild(table);
+  }
+
+  function activateLiteratureTab(tabName, focus = false) {
+    state.litTab = tabName;
+    ["energy", "soil", "fish"].forEach((name) => {
+      const button = $(`#lit-tab-${name}`);
+      const panel = $(`#lit-panel-${name}`);
+      const selected = name === tabName;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      panel.hidden = !selected;
+      if (selected && focus) button.focus();
+    });
+    requestAnimationFrame(() => {
+      if (tabName === "energy") drawEnergyAudit();
+      if (tabName === "soil") drawSoilEffects();
+      if (tabName === "fish") drawFishScatter();
+    });
+  }
+
+  function setupLiteratureTabs() {
+    const names = ["energy", "soil", "fish"];
+    names.forEach((name) => {
+      const button = $(`#lit-tab-${name}`);
+      button.addEventListener("click", () => activateLiteratureTab(name));
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        let index = names.indexOf(name);
+        if (event.key === "ArrowRight") index = (index + 1) % names.length;
+        if (event.key === "ArrowLeft") index = (index - 1 + names.length) % names.length;
+        if (event.key === "Home") index = 0;
+        if (event.key === "End") index = names.length - 1;
+        activateLiteratureTab(names[index], true);
+      });
+    });
+    $("#soilReference").addEventListener("change", (event) => {
+      state.soilReference = event.target.value;
+      drawSoilEffects();
+      updateSoilReadout();
+    });
+    $("#soilDomain").addEventListener("change", (event) => {
+      state.soilDomain = event.target.value;
+      drawSoilEffects();
+      updateSoilReadout();
+    });
+    activateLiteratureTab("energy");
+  }
+
   function activateTab(tabName, focus = false) {
     state.activeTab = tabName;
     ["alpha", "beta", "network"].forEach((name) => {
@@ -590,9 +880,12 @@
         if (state.activeTab === "alpha") drawAlpha();
         if (state.activeTab === "beta") drawBeta();
         if (state.activeTab === "network") drawNetwork();
+        if (state.litTab === "energy") drawEnergyAudit();
+        if (state.litTab === "soil") drawSoilEffects();
+        if (state.litTab === "fish") drawFishScatter();
       });
     });
-    ["#alphaChart", "#pcoaChart", "#networkChart"].forEach((selector) => observer.observe($(selector)));
+    ["#alphaChart", "#pcoaChart", "#networkChart", "#energyAuditChart", "#soilEffectChart", "#fishScatterChart"].forEach((selector) => observer.observe($(selector)));
   }
 
   function updateDynamics() {
@@ -630,14 +923,19 @@
       link.href = `${GITHUB_BASE}/${link.dataset.githubLink}`;
     });
     try {
-      const [literature, micro, projectStatus] = await Promise.all([
+      const [literature, micro, projectStatus, litAnalysis] = await Promise.all([
         fetchJson("data/literature.json"),
         fetchJson("data/microeco_official.json"),
-        fetchJson("data/project_status.json")
+        fetchJson("data/project_status.json"),
+        fetchJson("data/literature_analysis.json")
       ]);
       state.literature = literature;
       state.micro = micro;
+      state.litAnalysis = litAnalysis;
       $("#heroLiterature").textContent = `${literature.length} 条`;
+      $("#heroLiteratureRows").textContent = `${litAnalysis.meta.rows} 条`;
+      $("#litRowsStat").textContent = String(litAnalysis.meta.rows);
+      $("#litStudiesStat").textContent = String(litAnalysis.meta.studies);
       $("#literatureCount").textContent = String(literature.length);
       $("#heroProjectRows").textContent = projectStatus.project_flow_observations;
       $("#statFlowRows").textContent = projectStatus.project_flow_observations;
@@ -659,7 +957,9 @@
       populateBetaControls();
       populateNetworkSelect();
       updateDynamics();
+      updateLiteratureDynamics();
       setupTabs();
+      setupLiteratureTabs();
       setupResize();
     } catch (error) {
       console.error(error);
