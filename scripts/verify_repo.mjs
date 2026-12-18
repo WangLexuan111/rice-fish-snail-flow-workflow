@@ -13,6 +13,7 @@ const siteLiterature = await readJson('docs/data/literature.json');
 const micro = await readJson('docs/data/microeco_official.json');
 const status = await readJson('data/project_status.json');
 const litAnalysis = await readJson('docs/data/literature_analysis.json');
+const caseAnalysis = await readJson('docs/data/case_analysis.json');
 
 assert(literature.length === 34, `Expected 34 literature records, got ${literature.length}`);
 assert(siteLiterature.length === literature.length, 'Site literature count differs from source');
@@ -32,6 +33,11 @@ assert(
   litAnalysis.gher_energy_audit.every((row) => row.reported_ratio_rounding_consistent === false),
   'Unexpected gher energy ratio audit result'
 );
+assert(caseAnalysis.material_case.inputs_kg_ha === 150, 'Case material input is not 150 kg N/ha');
+assert(caseAnalysis.material_case.status === 'partial_unclosed_balance', 'Case material balance status changed');
+const caseWhole = caseAnalysis.energy_case.entities.find((row) => row.entity === 'gher_whole');
+assert(Math.abs(caseWhole.gross_eroi - 1.24976481090176) < 1e-9, 'Case whole gross EROI changed');
+assert(caseAnalysis.energy_case.conclusions.length === 4, 'Case conclusion count changed');
 
 for (const template of ['flow_records.csv', 'energy_records.csv', 'sample_table.csv', 'taxonomy_table.csv', 'otu_table.csv']) {
   const text = await fs.readFile(path.join(root, 'data', 'templates', template), 'utf8');

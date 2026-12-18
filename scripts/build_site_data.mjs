@@ -28,12 +28,22 @@ for (const name of literatureInputs) {
   await fs.copyFile(path.join(dataDir, 'literature_inputs', name), path.join(docsData, name));
 }
 
+const caseDir = path.join(dataDir, 'case_projects', 'literature_transplant');
+const docsCaseDir = path.join(docsData, 'case_literature_transplant');
+await fs.mkdir(docsCaseDir, { recursive: true });
+for (const name of ['README.md', 'case_manifest.json', 'flow_records.csv', 'energy_records.csv']) {
+  await fs.copyFile(path.join(caseDir, name), path.join(docsCaseDir, name));
+}
+
 const required = [
   'docs/index.html',
   'docs/assets/styles.css',
   'docs/assets/app.js',
   'docs/data/literature.json',
   'docs/data/literature_analysis.json',
+  'docs/data/case_analysis.json',
+  'docs/data/case_literature_transplant/flow_records.csv',
+  'docs/data/case_literature_transplant/energy_records.csv',
   'docs/data/literature_observations.csv',
   'docs/data/microeco_official.json',
   'docs/data/project_status.json',

@@ -37,6 +37,23 @@
 
 网页 [“文献数据再分析”](https://wanglexuan111.github.io/rice-fish-snail-flow-workflow/#literature-data) 已加入可交互的能量审计、土壤/微生物效应与稻鱼生长图。
 
+## 文献移植的可执行案例项目
+
+为让项目流量脚本产生具体数值结论，`data/case_projects/literature_transplant/` 将已核验文献值转换为标准输入，并明确标为“文献移植案例，非用户田块原始数据”：
+
+- `flow_records.csv`：1 条 TR 氮输入记录。Wu et al. 报道 10×20 m 小区施 20 kg 复合肥、N 含量 15%，即 3 kg N/0.02 ha = 150 kg N ha⁻¹；
+- `energy_records.csv`：Rahman & Barmon 表 2 的 28 条 gher 输入/产出均值，`n=90`；
+- 已实际运行 SKILL 的 `analyze_flows.R`，输出在 `outputs/literature-transplant-case/`。
+
+案例结论：
+
+1. 对虾+鱼分项毛 EROI 为 0.095、净能量 -62,310.04 MJ ha⁻¹；水稻分项毛 EROI 为 10.61、净能量 81,630.01 MJ ha⁻¹。水稻能量盈余抵消了养殖分项亏损。
+2. 整个 gher 按表 2 分项的毛 EROI 为 1.25、净能量 19,319.97 MJ ha⁻¹。该值来自可审计分项加总，不替代论文冲突的 1.72 头条值。
+3. 若只计 Prawn、Fish 和 HYV rice 三个可食产出，整个系统 EROI 降为 0.86；是否计稻糠和秸秆会改变正负判断。
+4. TR 氮案例的 150 kg N ha⁻¹ 只是已录入输入；输出、库存变化和去向量未录入，因此残差 150 是“账目未闭合”，不能推断为 150 kg N ha⁻¹ 环境损失或污染。
+
+交互结论见网页 [“可执行案例项目”](https://wanglexuan111.github.io/rice-fish-snail-flow-workflow/#case-project)。
+
 ## microeco 官方示例实测
 
 环境为 R 4.6.2、CRAN `microeco` 2.5.0。官方 `dataset` 有 90 个样本、404 个特征、三组各 30 个样本，且每样本已为 1000 reads。

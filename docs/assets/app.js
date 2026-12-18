@@ -14,6 +14,8 @@
     literatureQuery: "",
     micro: null,
     litAnalysis: null,
+    caseAnalysis: null,
+    caseTab: "energy",
     litTab: "energy",
     soilReference: "TR",
     soilDomain: "all",
@@ -786,6 +788,168 @@
     host.appendChild(table);
   }
 
+  function updateCaseDynamics() {
+    const caseData = state.caseAnalysis;
+    const whole = caseData.energy_case.entities.find((row) => row.entity === "gher_whole");
+    $("#caseWholeEroi").textContent = Number(whole.gross_eroi).toFixed(2);
+    $("#caseEnergyText").textContent =
+      `${caseData.energy_case.conclusion_gross} ${caseData.energy_case.conclusion_boundary}`;
+    const energyList = $("#caseEnergyConclusions");
+    clearElement(energyList);
+    caseData.energy_case.conclusions.filter((row) => row.id.startsWith("CASE-E")).forEach((row) => {
+      energyList.appendChild(create("li", "", row.statement));
+    });
+    $("#caseMaterialText").textContent = caseData.material_case.conclusion;
+    const materialList = $("#caseMaterialConclusions");
+    clearElement(materialList);
+    [
+      `输入：${Number(caseData.material_case.inputs_kg_ha).toFixed(0)} kg N ha⁻¹。`,
+      `已知产品输出 ${Number(caseData.material_case.outputs_kg_ha).toFixed(0)} kg N ha⁻¹；库存变化 ${Number(caseData.material_case.stock_change_kg_ha).toFixed(0)} kg N ha⁻¹。`,
+      `残差 = 输入 - 已知输出 - 库存变化 = ${Number(caseData.material_case.residual_kg_ha).toFixed(0)} kg N ha⁻¹；只能说明账目未闭合。`
+    ].forEach((text) => materialList.appendChild(create("li", "", text)));
+    const grid = $("#caseConclusionGrid");
+    clearElement(grid);
+    caseData.energy_case.conclusions.forEach((row) => {
+      const card = create("article", "case-conclusion");
+      card.appendChild(create("strong", "", row.id));
+      card.appendChild(create("p", "", row.statement));
+      card.appendChild(create("small", "", `证据范围：${row.scope}`));
+      grid.appendChild(card);
+    });
+    const materialConclusion = {
+      id: "CASE-M1",
+      statement: "TR 氮案例是未闭合的部分平衡；150 kg N ha⁻¹ 肥料输入不能在缺少输出、库存变化和去向测量时被改写成回收率、损失或污染结论。",
+      scope: "稻—螺—小龙虾试验中明确报告的 TR 施肥管理量。"
+    };
+    const materialCard = create("article", "case-conclusion warning-conclusion");
+    materialCard.appendChild(create("strong", "", materialConclusion.id));
+    materialCard.appendChild(create("p", "", materialConclusion.statement));
+    materialCard.appendChild(create("small", "", `证据范围：${materialConclusion.scope}`));
+    grid.appendChild(materialCard);
+    drawCaseEnergy();
+    drawCaseMaterial();
+  }
+
+  function drawCaseEnergy() {
+    const host = $("#caseEnergyChart");
+    const { svg, width, height } = chartFrame(host, 410);
+    const rows = state.caseAnalysis.energy_case.entities;
+    const margin = { left: 64, right: 24, top: 54, bottom: 58 };
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+    const maxValue = Math.max(...rows.flatMap((row) => [Number(row.gross_eroi), Number(row.edible_only_eroi)]));
+    const yScale = linearScale([0, maxValue * 1.14], [margin.top + innerHeight, margin.top]);
+    const band = innerWidth / rows.length;
+    const labels = { prawn_fish: "对虾+鱼", rice: "水稻", gher_whole: "整个 gher" };
+    svg.appendChild(svgEl("title", { id: "chartTitle" }, "可执行案例的毛 EROI 与可食部分 EROI"));
+    for (let i = 0; i <= 4; i += 1) {
+      const value = (maxValue * 1.14 * i) / 4;
+      const y = yScale(value);
+      svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: y, y2: y, class: "grid-line" }));
+      svg.appendChild(svgEl("text", { x: margin.left - 8, y: y + 4, "text-anchor": "end", class: "axis-label" }, fmt.format(value)));
+    }
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left, y1: margin.top, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("line", { x1: margin.left, x2: margin.left + innerWidth, y1: margin.top + innerHeight, y2: margin.top + innerHeight, class: "axis-line" }));
+    svg.appendChild(svgEl("text", { x: 16, y: margin.top + innerHeight / 2, transform: `rotate(-90 16 ${margin.top + innerHeight / 2})`, "text-anchor": "middle", class: "axis-label" }, "output / input"));
+    const series = [
+      ["毛产出", "gross_eroi", "var(--teal)"],
+      ["仅可食部分", "edible_only_eroi", "var(--amber)"]
+    ];
+    let legendX = margin.left;
+    series.forEach(([label, , color]) => {
+      svg.appendChild(svgEl("rect", { x: legendX, y: 17, width: 12, height: 12, rx: 2, style: `fill:${color}` }));
+      svg.appendChild(svgEl("text", { x: legendX + 18, y: 28 }, label));
+      legendX += label.length * 14 + 50;
+    });
+    rows.forEach((row, index) => {
+      const center = margin.left + band * (index + 0.5);
+      const barWidth = Math.min(48, band * 0.27);
+      series.forEach(([label, key, color], seriesIndex) => {
+        const value = Number(row[key]);
+        const x = center + (seriesIndex === 0 ? -barWidth - 2 : 2);
+        const y = yScale(value);
+        const bar = svgEl("rect", { x, y, width: barWidth, height: Math.max(1, yScale(0) - y), rx: 3, style: `fill:${color}` });
+        bar.appendChild(svgEl("title", {}, `${labels[row.entity]} · ${label} EROI ${value.toFixed(3)}`));
+        svg.appendChild(bar);
+        svg.appendChild(svgEl("text", { x: x + barWidth / 2, y: y - 6, "text-anchor": "middle", class: "axis-label" }, value.toFixed(2)));
+      });
+      svg.appendChild(svgEl("text", { x: center, y: margin.top + innerHeight + 25, "text-anchor": "middle" }, labels[row.entity]));
+    });
+  }
+
+  function drawCaseMaterial() {
+    const host = $("#caseMaterialChart");
+    const { svg, width, height } = chartFrame(host, 480);
+    const data = state.caseAnalysis.material_case;
+    const rows = [
+      ["肥料 N 输入", Number(data.inputs_kg_ha), "var(--teal)"],
+      ["已知产品输出", Number(data.outputs_kg_ha), "var(--rust)"],
+      ["库存变化", Number(data.stock_change_kg_ha), "var(--blue)"],
+      ["未闭合残差", Number(data.residual_kg_ha), "var(--amber)"]
+    ];
+    const margin = { left: Math.min(160, width * 0.3), right: 60, top: 46, bottom: 50 };
+    const innerWidth = width - margin.left - margin.right;
+    const innerHeight = height - margin.top - margin.bottom;
+    const xScale = linearScale([0, Math.max(...rows.map((row) => row[1])) * 1.15], [margin.left, margin.left + innerWidth]);
+    svg.appendChild(svgEl("title", { id: "chartTitle" }, "案例氮输入、已知输出、库存变化与未闭合残差"));
+    for (let i = 0; i <= 4; i += 1) {
+      const value = (Math.max(...rows.map((row) => row[1])) * 1.15 * i) / 4;
+      const x = xScale(value);
+      svg.appendChild(svgEl("line", { x1: x, x2: x, y1: margin.top, y2: height - margin.bottom, class: i === 0 ? "axis-line" : "grid-line" }));
+      svg.appendChild(svgEl("text", { x, y: height - 16, "text-anchor": "middle", class: "axis-label" }, fmt.format(value)));
+    }
+    svg.appendChild(svgEl("text", { x: margin.left + innerWidth / 2, y: height - 1, "text-anchor": "middle", class: "axis-label" }, "kg N ha⁻¹"));
+    const band = innerHeight / rows.length;
+    rows.forEach(([label, value, color], index) => {
+      const center = margin.top + band * (index + 0.5);
+      svg.appendChild(svgEl("text", { x: margin.left - 10, y: center + 5, "text-anchor": "end", class: "axis-label" }, label));
+      if (value > 0) {
+        const bar = svgEl("rect", { x: margin.left, y: center - 16, width: Math.max(1, xScale(value) - margin.left), height: 32, rx: 4, style: `fill:${color}` });
+        bar.appendChild(svgEl("title", {}, `${label}：${value.toFixed(0)} kg N ha⁻¹`));
+        svg.appendChild(bar);
+        svg.appendChild(svgEl("text", { x: xScale(value) + 8, y: center + 5 }, fmt.format(value)));
+      } else {
+        svg.appendChild(svgEl("text", { x: margin.left + 8, y: center + 5, class: "axis-label" }, "0"));
+      }
+    });
+  }
+
+  function activateCaseTab(tabName, focus = false) {
+    state.caseTab = tabName;
+    ["energy", "material"].forEach((name) => {
+      const button = $(`#case-tab-${name}`);
+      const panel = $(`#case-panel-${name}`);
+      const selected = name === tabName;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      panel.hidden = !selected;
+      if (selected && focus) button.focus();
+    });
+    requestAnimationFrame(() => {
+      if (tabName === "energy") drawCaseEnergy();
+      if (tabName === "material") drawCaseMaterial();
+    });
+  }
+
+  function setupCaseTabs() {
+    const names = ["energy", "material"];
+    names.forEach((name) => {
+      const button = $(`#case-tab-${name}`);
+      button.addEventListener("click", () => activateCaseTab(name));
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        let index = names.indexOf(name);
+        if (event.key === "ArrowRight") index = (index + 1) % names.length;
+        if (event.key === "ArrowLeft") index = (index - 1 + names.length) % names.length;
+        if (event.key === "Home") index = 0;
+        if (event.key === "End") index = names.length - 1;
+        activateCaseTab(names[index], true);
+      });
+    });
+    activateCaseTab("energy");
+  }
+
   function activateLiteratureTab(tabName, focus = false) {
     state.litTab = tabName;
     ["energy", "soil", "fish"].forEach((name) => {
@@ -883,9 +1047,11 @@
         if (state.litTab === "energy") drawEnergyAudit();
         if (state.litTab === "soil") drawSoilEffects();
         if (state.litTab === "fish") drawFishScatter();
+        if (state.caseTab === "energy") drawCaseEnergy();
+        if (state.caseTab === "material") drawCaseMaterial();
       });
     });
-    ["#alphaChart", "#pcoaChart", "#networkChart", "#energyAuditChart", "#soilEffectChart", "#fishScatterChart"].forEach((selector) => observer.observe($(selector)));
+    ["#alphaChart", "#pcoaChart", "#networkChart", "#energyAuditChart", "#soilEffectChart", "#fishScatterChart", "#caseEnergyChart", "#caseMaterialChart"].forEach((selector) => observer.observe($(selector)));
   }
 
   function updateDynamics() {
@@ -923,15 +1089,17 @@
       link.href = `${GITHUB_BASE}/${link.dataset.githubLink}`;
     });
     try {
-      const [literature, micro, projectStatus, litAnalysis] = await Promise.all([
+      const [literature, micro, projectStatus, litAnalysis, caseAnalysis] = await Promise.all([
         fetchJson("data/literature.json"),
         fetchJson("data/microeco_official.json"),
         fetchJson("data/project_status.json"),
-        fetchJson("data/literature_analysis.json")
+        fetchJson("data/literature_analysis.json"),
+        fetchJson("data/case_analysis.json")
       ]);
       state.literature = literature;
       state.micro = micro;
       state.litAnalysis = litAnalysis;
+      state.caseAnalysis = caseAnalysis;
       $("#heroLiterature").textContent = `${literature.length} 条`;
       $("#heroLiteratureRows").textContent = `${litAnalysis.meta.rows} 条`;
       $("#litRowsStat").textContent = String(litAnalysis.meta.rows);
@@ -943,7 +1111,7 @@
       $("#statMicrobiome").textContent = projectStatus.project_microbiome_tables_found ? "已发现" : "未发现";
       if (!projectStatus.project_raw_data_found) {
         $("#statusExplanation").textContent =
-          "当前工作区和允许检索的工作文档中没有发现稻鱼/稻螺项目的原始流量、能量或测序数据。本站统计图全部来自 microeco 官方包示例，仅用于证明软件流程可运行。";
+          "工作区仍没有您的项目原始流量、能量或测序表。下方文献移植案例已用 1 条物质流与 28 条能量流记录实际运行标准工作流并形成结论，但不会冒充您的田间实测。";
       }
 
       renderLiteratureCategories();
@@ -958,8 +1126,10 @@
       populateNetworkSelect();
       updateDynamics();
       updateLiteratureDynamics();
+      updateCaseDynamics();
       setupTabs();
       setupLiteratureTabs();
+      setupCaseTabs();
       setupResize();
     } catch (error) {
       console.error(error);

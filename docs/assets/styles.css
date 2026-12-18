@@ -843,6 +843,44 @@ h3 {
   opacity: 0.5;
 }
 
+.case-warning {
+  margin-bottom: 18px;
+}
+
+.case-conclusion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.case-conclusion {
+  padding: 20px;
+  border-left: 4px solid var(--teal);
+  background: var(--surface);
+}
+
+.case-conclusion.warning-conclusion {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.case-conclusion strong {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--rust);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.case-conclusion p {
+  margin: 0 0 6px;
+}
+
+.case-conclusion small {
+  color: var(--muted);
+}
+
 .verification-warning {
   display: flex;
   gap: 14px;
@@ -1262,6 +1300,10 @@ h3 {
 
   .verification-warning {
     flex-direction: column;
+  }
+
+  .case-conclusion-grid {
+    grid-template-columns: 1fr;
   }
 
   .chart-host {

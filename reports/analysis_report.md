@@ -13,6 +13,8 @@
 
 为落实“将文献中出现的数据输入并分析”，报告进一步从 7 篇论文的正文、表格或补充材料转录 238 条数值，保留 DOI、表号/摘要位置、单位、离散度、样本量和原文显著性字母，并在 `outputs/literature-analysis/` 中重新计算。输入数据仍不是本项目原始地块观测。
 
+为避免只有“缺少项目数据”的空结论，另建立一个显式标注的“文献移植可执行案例项目”：将 1 条 TR 氮管理输入和 28 条 gher 能量分项写入标准工作流输入并实际运行。案例得到可复算的能量流结论与物质平衡未闭合结论；它们不是用户田块实测结论。
+
 ## 1. 数据盘点与边界
 
 初始目录只有空的 `outputs/` 和 `work/`。随后递归检查当前工作区，并在 `C:/Users/wlx13/Documents/Codex` 中检索 CSV、TSV、XLSX、XLS、RDS、RData、BIOM 和 TXT；仅发现另一项目的无关 `a.txt`，已排除。机器可读盘点见 `data/project_status.json`。
@@ -105,6 +107,30 @@ Hu et al. 五种强化模式在“未超过阈值”农场中的鱼产量均值�
 
 Zhou et al. (2022) 中成螺与幼螺肠道 `Aeromonas` 报道为 27.7% 与 30.8%，`Luteolibacter` 为 10.6% 与 11.8%，原文均报告 P>0.05。全体样本的 Proteobacteria 与 Verrucomicrobia 合计 62.4%。Nakanishi et al. (2014) 的螺密度仅在 121 块田中的 32 块被观察到；占据田块均值 5.8±8.4 ind m⁻²、范围 0.25-30，变异系数 145%。这支持将排水裂缝、泥层深度、邻接沟渠和管理制度列为螺群空间异质性协变量，而不是直接给出处理方法效应。
 
+### 3.6 文献移植可执行案例项目
+
+输入文件位于 `data/case_projects/literature_transplant/`：
+
+- 物质流：Wu et al. 方法部分报告 TR 小区施 20 kg 复合肥、N 为 15%，小区面积 10×20 m=0.02 ha。因此氮输入为 3 kg N/0.02 ha=150 kg N ha⁻¹。这是一条可追溯的标准 `flow_records.csv` 记录。
+- 能量流：Rahman & Barmon 表 2 的 28 条农场均值转换为标准 `energy_records.csv`，`n=90`，原值已为 MJ ha⁻¹，故以 `area_ha=1` 保持单位，不进行数值改造。
+
+标准脚本 `skill/rice-fish-snail-flows/scripts/analyze_flows.R` 实际运行后：
+
+| 案例实体 | 录入输入 MJ ha⁻¹ | 录入产出 MJ ha⁻¹ | 毛 EROI | 净能量 MJ ha⁻¹ | 仅可食部分 EROI |
+|---|---:|---:|---:|---:|---:|
+| 对虾+鱼分项 | 68,861.57 | 6,551.53 | 0.095 | -62,310.04 | 0.095 |
+| 水稻分项 | 8,491.08 | 90,121.09 | 10.61 | 81,630.01 | 7.04 |
+| 整个 gher | 77,352.65 | 96,672.62 | 1.25 | 19,319.97 | 0.86 |
+
+这些结果给出明确案例结论：
+
+1. 水稻分项的能量盈余在数量级上抵消对虾+鱼分项的亏损，使整个案例在“计入稻糠与秸秆毛产出”的边界下为净能量正、毛 EROI 大于 1。
+2. 当产出只保留 Prawn、Fish 与 HYV rice 三个可食类别时，整个 gher EROI 从 1.25 降到 0.86。因此“系统是否能量正”依赖副产物是否计为能源产出，必须公开边界。
+3. 整个案例 EROI 1.25 不能替代论文头条 1.72：表 2 分项缺少 810.47 MJ ha⁻¹ 才能达到表 3 输入汇总。本报告把 1.25 标为可审计分项重算，不声称修正作者原始数据。
+4. TR 氮流只录入 150 kg N ha⁻¹ 肥料输入，已知产品输出、库存变化、气体/水体损失均为 0 条记录，因此 `residual=150 kg N ha⁻¹`。这是未闭合的部分平衡，不是 150 kg N ha⁻¹ 的环境损失或污染结论。
+
+案例结论、标准输入和脚本输出分别保存在 `docs/data/case_analysis.json`、`data/case_projects/literature_transplant/` 与 `outputs/literature-transplant-case/`。
+
 ## 4. 文献证据综述
 
 完整 34 条注释与 DOI 见 `data/literature.json`、`data/literature.csv` 和交互网页。核心判断如下。
@@ -164,10 +190,22 @@ Zhou et al. (2022) 中成螺与幼螺肠道 `Aeromonas` 报道为 27.7% 与 30.8
 3. **文献层结论：稻鱼证据充分但转移需谨慎；稻螺物质—能量综合流研究在本次定向检索中缺失。** 文献用于选择指标、损失项、边界和机制假设，不能替代项目原始数据。
 4. **方法层结论：先闭合或透明报告残差，再解释循环效率。** 内部循环、库存变化、产品输出和实测损失必须分开，统计单位必须是独立地块。
 5. **文献数据层结论：能量头条指标必须先审计，土壤均值只能作为关联证据。** 5 个报道能效比与同表输入/输出不一致；R-S-C 中 MBC 等均值差异显著于原文检验，但 n=3 且系统含小龙虾；稻鱼阈值与物种相关均为汇总层面的探索性证据。
+6. **可执行案例层结论：能量结论已有，物质平衡仍受限。** 文献移植 gher 案例毛 EROI 1.25、净能量 19,319.97 MJ ha⁻¹；只计可食产出时 EROI 0.86，说明边界敏感。TR 氮输入 150 kg N ha⁻¹ 只能得到未闭合残差，不能据此推断损失。
 
 ## 7. 复现
 
 项目数据到位后运行 SKILL 的 `analyze_flows.R` 与 `microeco_pipeline.R`。文献数据可用 `node scripts/build_literature_inputs.mjs` 重建，用 `Rscript scripts/analyze_literature_inputs.R` 重算。无项目数据时，运行 `scripts/run_official_microeco_example.R` 可重建官方验证；运行 `node scripts/build_literature.mjs` 与 `node scripts/build_site_data.mjs` 可重建网页数据。
+
+文献移植案例可重现：
+
+```powershell
+node scripts/build_literature_case_inputs.mjs
+Rscript skill/rice-fish-snail-flows/scripts/analyze_flows.R `
+  --flows data/case_projects/literature_transplant/flow_records.csv `
+  --energy data/case_projects/literature_transplant/energy_records.csv `
+  --out outputs/literature-transplant-case
+node scripts/summarize_literature_case.mjs
+```
 
 执行证据保存在 `data/workflow_call_log.json`、`outputs/microeco-official/` 和 `docs/data/site_build.json`。网页源文件在 `docs/`，由 GitHub Pages 从 `main` 分支的 `/docs` 发布。
 

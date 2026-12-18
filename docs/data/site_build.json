@@ -1,17 +1,17 @@
 {
-  "built_at_utc": "2026-12-18T15:17:06.639Z",
+  "built_at_utc": "2026-12-18T15:29:32.445Z",
   "files": {
     "docs/index.html": {
-      "bytes": 28670,
-      "sha256": "1a6109fa9ad79a41d576a39c67f7dcca30ae524c1f4d22c7c9c2223b07480781"
+      "bytes": 33582,
+      "sha256": "83ea08ba726a6e91ef744cd75cbacd8aae9534722a20acc6bf54e36d29d15083"
     },
     "docs/assets/styles.css": {
-      "bytes": 21453,
-      "sha256": "525422f3f80bcd61e59f9b4fe7e05b07639a74ebf708ca618ad27199427a14d4"
+      "bytes": 22170,
+      "sha256": "d26e01e131a7a7fe9da89fb06c0132d88b21b2397357209a9e6679e216ac4268"
     },
     "docs/assets/app.js": {
-      "bytes": 49551,
-      "sha256": "c196d300e9f015b63d558e77ef59f8a905a7c61f7a65f54eca921af5076de5d1"
+      "bytes": 59220,
+      "sha256": "6be422804a140c926b52de2dfa42f756c91eb3773efed83fcab7145ad3f07034"
     },
     "docs/data/literature.json": {
       "bytes": 24748,
@@ -20,6 +20,18 @@
     "docs/data/literature_analysis.json": {
       "bytes": 51435,
       "sha256": "28888dd5268a0c879f35be9b2ea10953388c12cf7016410fb772c04a64620e07"
+    },
+    "docs/data/case_analysis.json": {
+      "bytes": 3861,
+      "sha256": "f339165143c50dabd8a587f31705273af0a6d8d7f911b9aac9e3d9e8dd3941e8"
+    },
+    "docs/data/case_literature_transplant/flow_records.csv": {
+      "bytes": 670,
+      "sha256": "9adb9bf927d3c8066ab8e5a8613cff1c093333d86a8795596c3d04bb6b1924f4"
+    },
+    "docs/data/case_literature_transplant/energy_records.csv": {
+      "bytes": 16564,
+      "sha256": "f4365a7d2037e6005c7c6f3194818a53fc71718a3db6f34fe31154214627bd6d"
     },
     "docs/data/literature_observations.csv": {
       "bytes": 104542,
@@ -30,12 +42,12 @@
       "sha256": "d5a45e37faef0bc7f0774be798595c21a450850b065c651761073d7aab17b9a9"
     },
     "docs/data/project_status.json": {
-      "bytes": 1148,
-      "sha256": "afbf6bff2f44bed041e4d41541f1db4ea883af966f642306e1b276e8c344effb"
+      "bytes": 1331,
+      "sha256": "bafaaa682a198f7a1696eb3806f9c8111d1c969bf7281a804a1896abf2fe431a"
     },
     "docs/data/workflow_call_log.json": {
-      "bytes": 3230,
-      "sha256": "75e07a995a9d60bbe92031e3ad52aeb0d9a65dcdb45a0308c9714dad543bfa80"
+      "bytes": 4333,
+      "sha256": "f9509ab22ce79ff9f30e5c48998dec843fa34ebe5863c4901eb59910510a3b84"
     },
     "docs/figures/microeco_shannon.png": {
       "bytes": 14024,

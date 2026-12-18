@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T15:25:00Z",
+  "generated_at_utc": "2026-12-18T15:52:00Z",
   "environment": {
     "r_version": "4.6.2",
     "microeco_version": "2.5.0",
@@ -72,6 +72,26 @@
       "call": "Edge headless literature data interaction validation",
       "status": "passed",
       "result": "238-row/7-study state rendered; energy audit chart showed 8 bars; soil chart allowed TR/CK and domain filters; fish chart rendered 7 species points and 5 threshold rows without runtime errors."
+    },
+    {
+      "call": "scripts/build_literature_case_inputs.mjs",
+      "status": "passed",
+      "result": "Literature-transplant case built with 1 material-flow record and 28 energy-flow records in the standard workflow schema."
+    },
+    {
+      "call": "analyze_flows.R on literature-transplant case inputs",
+      "status": "passed",
+      "result": "TR nitrogen partial balance produced 150 kg N ha^-1 input and residual; gher energy aggregation produced boundary and whole-case net energy and EROI outputs."
+    },
+    {
+      "call": "scripts/summarize_literature_case.mjs",
+      "status": "passed",
+      "result": "Case conclusions generated: whole gher gross EROI 1.25, edible-only EROI 0.86, rice gross EROI 10.61, prawn-fish gross EROI 0.095, and an explicitly unclosed N balance."
+    },
+    {
+      "call": "Edge headless executable-case interaction validation",
+      "status": "passed",
+      "result": "Case banner, five conclusion cards, energy chart and material-balance tab rendered without runtime errors; the page keeps the case explicitly separated from user field data."
     }
   ]
 }

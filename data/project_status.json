@@ -7,6 +7,9 @@
   "literature_derived_input_loaded": true,
   "literature_derived_observations": 238,
   "literature_derived_studies": 7,
+  "literature_transplant_case_loaded": true,
+  "literature_transplant_case_flow_records": 1,
+  "literature_transplant_case_energy_records": 28,
   "search_scope": [
     "current project workspace (recursive)",
     "C:/Users/wlx13/Documents/Codex (CSV, TSV, XLSX, XLS, RDS, RData, BIOM and TXT files)"
@@ -19,6 +22,6 @@
     "energy_records.csv: carrier, stage, energy_MJ and conversion-factor records",
     "otu_table.csv, sample_table.csv, taxonomy_table.csv: optional microbiome project inputs"
   ],
-  "allowed_result_scope": "Official software validation, literature synthesis, workflow design and reproducible code only.",
+  "allowed_result_scope": "Official software validation, literature synthesis, literature-transplant executable case, workflow design and reproducible code only.",
   "forbidden_result_scope": "No claim about nutrient balance, EROI, material cycling or microbial effects of the absent project plots is made."
 }

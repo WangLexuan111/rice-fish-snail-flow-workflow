@@ -17,6 +17,7 @@
     </a>
     <nav aria-label="页面导航">
       <a href="#status">证据状态</a>
+      <a href="#case-project">可执行案例</a>
       <a href="#design">系统边界</a>
       <a href="#data">数据接口</a>
       <a href="#literature-data">文献再分析</a>
@@ -45,6 +46,7 @@
         <hr>
         <dl class="compact-list">
           <div><dt>官方 microeco 示例</dt><dd id="heroMicroSamples">90 样本</dd></div>
+          <div><dt>可执行案例记录</dt><dd id="heroCaseRows">29 条</dd></div>
           <div><dt>已录入文献观测</dt><dd id="heroLiteratureRows">238 条</dd></div>
           <div><dt>核验文献记录</dt><dd id="heroLiterature">34 条</dd></div>
           <div><dt>microeco 实测版本</dt><dd id="heroMicroVersion">2.5.0</dd></div>
@@ -57,8 +59,8 @@
         <div class="truth-icon" aria-hidden="true">!</div>
         <div>
           <p class="eyebrow">研究结论状态</p>
-          <h2>当前不能对您的稻鱼/稻螺地块下物质、养分或能量结论</h2>
-          <p id="statusExplanation">工作区和允许检索的工作文档中没有发现项目原始流量、能量或测序数据。本站展示的统计图全部来自 microeco 官方包示例，仅用于证明软件流程可以运行。</p>
+          <h2>当前不能对您的田块下结论；文献移植案例已有可复算结论</h2>
+          <p id="statusExplanation">工作区仍没有您的原始流量、能量或测序表。下面新增“文献移植案例”：1 条物质流与 28 条能量流记录已真实进入标准工作流并产生研究结论，但不会冒充您的田间实测。</p>
           <p class="source-line"><span id="scopeText">检索范围：当前工作区与 Documents/Codex 下的数据文件</span> · <a href="data/project_status.json">查看机器可读状态</a></p>
         </div>
       </div>
@@ -84,6 +86,87 @@
           <small>SKILL 校验与官方示例</small>
         </article>
       </div>
+    </section>
+
+    <section id="case-project" class="section-wrap section-block case-project-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / 可执行案例项目</p>
+          <h2>1 条物质流 + 28 条能量流已经进入项目分析脚本</h2>
+        </div>
+        <p>案例由已核验的论文数据转换为标准输入：TR 施氮管理率和 gher 表 2 分项能量均值。它是“文献移植案例”，不是您的田块原始观测；运行记录和输入文件均可下载。</p>
+      </div>
+
+      <div class="verification-warning case-warning" role="note">
+        <strong>证据标签</strong>
+        <span>能量结论是论文均值在明确边界下的算术重算；物质结论是因输出、损失和库存变化缺失而得到“平衡未闭合”。两者都不冒充用户田块结论。</span>
+      </div>
+
+      <div class="stat-grid literature-stat-grid">
+        <article class="stat-card">
+          <span class="stat-label">案例标准输入</span>
+          <strong>29</strong>
+          <small>1 条 N 流 + 28 条能量流</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">TR 施氮输入</span>
+          <strong>150</strong>
+          <small>kg N ha⁻¹；3 kg N / 0.02 ha</small>
+        </article>
+        <article class="stat-card audit-card">
+          <span class="stat-label">未闭合 N 残差</span>
+          <strong>150</strong>
+          <small>kg N ha⁻¹；不是已测损失或污染</small>
+        </article>
+        <article class="stat-card verified">
+          <span class="stat-label">整个 gher 毛 EROI</span>
+          <strong id="caseWholeEroi">1.25</strong>
+          <small>净能量 19,319.97 MJ ha⁻¹</small>
+        </article>
+      </div>
+
+      <div class="chart-tabs" role="tablist" aria-label="文献移植案例结论图">
+        <button type="button" role="tab" id="case-tab-energy" aria-controls="case-panel-energy" aria-selected="true">案例能量流结论</button>
+        <button type="button" role="tab" id="case-tab-material" aria-controls="case-panel-material" aria-selected="false">案例物质流结论</button>
+      </div>
+
+      <div id="case-panel-energy" class="chart-panel" role="tabpanel" aria-labelledby="case-tab-energy">
+        <div class="chart-layout">
+          <div><div id="caseEnergyChart" class="chart-host" role="img" aria-label="可执行案例的毛 EROI 与可食部分 EROI"></div></div>
+          <aside class="chart-readout">
+            <p class="eyebrow">研究结论</p>
+            <h3>稻作盈余抵消养殖亏损，但边界选择决定结论</h3>
+            <p id="caseEnergyText"></p>
+            <ul class="plain-evidence-list" id="caseEnergyConclusions"></ul>
+            <p class="fine-print">毛产出包括稻糠和秸秆；可食部分口径只保留 Prawn、Fish、HYV rice。两类 EROI 都来自同一分项表，不能与论文冲突的头条值 1.72 混用。</p>
+          </aside>
+        </div>
+        <div class="data-download-row">
+          <a href="data/case_literature_transplant/energy_records.csv">下载 28 条案例能量流输入</a>
+          <a href="data/case_literature_transplant/case_manifest.json">查看转换清单</a>
+          <a href="data/case_analysis.json">机器可读案例结论</a>
+        </div>
+      </div>
+
+      <div id="case-panel-material" class="chart-panel" role="tabpanel" aria-labelledby="case-tab-material" hidden>
+        <div class="chart-layout">
+          <div><div id="caseMaterialChart" class="chart-host" role="img" aria-label="案例氮输入、已知输出、库存变化与残差"></div></div>
+          <aside class="chart-readout">
+            <p class="eyebrow">研究结论</p>
+            <h3>150 kg N ha⁻¹ 是未闭合残差，不是损失证据</h3>
+            <p id="caseMaterialText"></p>
+            <ul class="plain-evidence-list" id="caseMaterialConclusions"></ul>
+            <p class="fine-print">只有肥料输入进入案例表；缺少籽粒/秸秆移除、鱼/螺/虾产品、气体与水体损失、期初期末库存，不能计算真实回收率或环境损失。</p>
+          </aside>
+        </div>
+        <div class="data-download-row">
+          <a href="data/case_literature_transplant/flow_records.csv">下载 1 条案例 N 流输入</a>
+          <a href="https://github.com/WangLexuan111/rice-fish-snail-flow-workflow/tree/main/outputs/literature-transplant-case">查看完整脚本输出</a>
+          <a href="data/case_literature_transplant/README.md">查看证据边界</a>
+        </div>
+      </div>
+
+      <div class="case-conclusion-grid" id="caseConclusionGrid" aria-label="可执行案例研究结论"></div>
     </section>
 
     <section id="design" class="section-wrap section-block">

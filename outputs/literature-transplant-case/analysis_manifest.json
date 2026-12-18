@@ -1,0 +1,18 @@
+{
+  "generated_at_utc": "2026-12-18 15:25:25 UTC",
+  "r_version": "R version 4.6.2 (2026-10-29 ucrt)",
+  "script": "skill\\rice-fish-snail-flows\\scripts\\analyze_flows.R",
+  "inputs": {
+    "flow_records": {
+      "path": "data\\case_projects\\literature_transplant\\flow_records.csv",
+      "rows": 1,
+      "md5": "395b553e3d34d0136de80915dfb369b5"
+    },
+    "energy_records": {
+      "path": "data\\case_projects\\literature_transplant\\energy_records.csv",
+      "rows": 28,
+      "md5": "0c37ece431a6c3992e1824c5b3c1638e"
+    }
+  },
+  "warnings": []
+}

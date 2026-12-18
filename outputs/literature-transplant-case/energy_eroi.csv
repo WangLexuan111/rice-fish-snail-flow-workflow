@@ -1,0 +1,3 @@
+"mode","site","plot_id","season","period_start","period_end","boundary","input_MJ_per_ha","gross_output_MJ_per_ha","internal_MJ_per_ha","measured_loss_MJ_per_ha","net_energy_MJ_per_ha","eroi_gross"
+"gher_literature_case","Bangladesh_gher_survey","reported_survey_mean_n90","reported_mean_per_ha","reported_survey_2006_2007","reported_survey_2006_2007","prawn_fish",68861.57,6551.53,0,0,-62310.04,0.0951405842184545
+"gher_literature_case","Bangladesh_gher_survey","reported_survey_mean_n90","reported_mean_per_ha","reported_survey_2006_2007","reported_survey_2006_2007","rice",8491.08,90121.09,0,0,81630.01,10.6136192333602

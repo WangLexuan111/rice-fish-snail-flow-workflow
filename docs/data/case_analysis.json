@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-18T15:29:18.540Z",
+    "case_label": "Literature-transplanted executable case",
+    "warning": "Derived from published summary values converted into workflow schema. Not raw data from the user field trial."
+  },
+  "material_case": {
+    "source_doi": "10.3390/agriculture14122133",
+    "treatment": "TR",
+    "boundary": "plot",
+    "substance": "N",
+    "inputs_kg_ha": 150,
+    "outputs_kg_ha": 0,
+    "stock_change_kg_ha": 0,
+    "residual_kg_ha": 150,
+    "recovery_ratio": 0,
+    "status": "partial_unclosed_balance",
+    "conclusion": "已报道的管理量提供 150 kg N ha^-1 肥料输入，但已提取来源中没有产品移除、实测损失或库存变化项。因此 150 kg N ha^-1 残差是账目缺口，不是 150 kg N ha^-1 污染或损失的证据。"
+  },
+  "energy_case": {
+    "source_doi": "10.1016/j.energy.2012.04.027",
+    "entities": [
+      {
+        "entity": "prawn_fish",
+        "input_MJ_per_ha": 68861.56999999999,
+        "gross_output_MJ_per_ha": 6551.53,
+        "gross_eroi": 0.0951405842184545,
+        "edible_output_MJ_per_ha": 6551.53,
+        "edible_only_eroi": 0.0951405842184545,
+        "net_energy_MJ_per_ha": -62310.03999999999,
+        "evidence_status": "recomputed_from_published_table2_means"
+      },
+      {
+        "entity": "rice",
+        "input_MJ_per_ha": 8491.08,
+        "gross_output_MJ_per_ha": 90121.09,
+        "gross_eroi": 10.613619233360184,
+        "edible_output_MJ_per_ha": 59751.51,
+        "edible_only_eroi": 7.036974095168106,
+        "net_energy_MJ_per_ha": 81630.01,
+        "evidence_status": "recomputed_from_published_table2_means"
+      },
+      {
+        "entity": "gher_whole",
+        "input_MJ_per_ha": 77352.64999999998,
+        "gross_output_MJ_per_ha": 96672.62000000001,
+        "gross_eroi": 1.24976481090176,
+        "edible_output_MJ_per_ha": 66303.04000000001,
+        "edible_only_eroi": 0.8571527930846587,
+        "net_energy_MJ_per_ha": 19319.97000000003,
+        "evidence_status": "recomputed_from_published_table2_means"
+      }
+    ],
+    "reported_table3_whole_eroi": 1.72,
+    "conclusion_gross": "按表 2 分项均值，水稻分项为能量净正（毛 EROI 10.61），对虾+鱼分项为能量净负（0.095）。整个案例为能量净正，毛 EROI 1.25，净能量 19,319.97 MJ ha^-1。",
+    "conclusion_boundary": "案例毛产出包括稻糠与秸秆。若只保留 Prawn、Fish 和 HYV rice 三个可食类别，整个案例 EROI 降至约 0.86；因此正负判断取决于是否将副产物计为能量产出。",
+    "conclusion_audit": "可执行案例没有复现论文头条 EROI 1.72，因为表 2 水稻分项投入比表 3 汇总少 810.47 MJ ha^-1。案例中的 1.25 是可审计重建值，不是对出版论文的宣称修正。",
+    "conclusions": [
+      {
+        "id": "CASE-E1",
+        "statement": "对虾+鱼分项毛 EROI 为 0.10 且净能量为负；水稻分项毛 EROI 为 10.61 且净能量为正。",
+        "scope": "孟加拉国 gher 案例的表 2 论文均值分项。"
+      },
+      {
+        "id": "CASE-E2",
+        "statement": "整个 gher 的毛 EROI 为 1.25，净能量为 19,320 MJ ha^-1（尚未传播原始农场不确定性）。",
+        "scope": "论文分项均值的算术结果；不是统计估计，也不是对论文的修正。"
+      },
+      {
+        "id": "CASE-E3",
+        "statement": "只计算可食产出时，整个案例 EROI 降至 0.86。",
+        "scope": "边界敏感性：排除稻糠与秸秆。"
+      },
+      {
+        "id": "CASE-M1",
+        "statement": "TR 氮案例是未闭合的部分平衡；缺少产品输出、库存变化和去向测量时，150 kg N ha^-1 肥料输入不能改写成回收率、损失或污染结论。",
+        "scope": "稻—螺—小龙虾试验的管理率。"
+      }
+    ]
+  }
+}

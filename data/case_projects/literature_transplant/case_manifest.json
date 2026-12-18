@@ -1,0 +1,21 @@
+{
+  "case_id": "literature_transplant_gher_rsc",
+  "label": "Literature-transplanted executable case",
+  "disclaimer": "This is not raw data from the user field project. It contains published reported values converted into the workflow schema.",
+  "components": {
+    "energy_records": {
+      "rows": 28,
+      "source_doi": "10.1016/j.energy.2012.04.027",
+      "source_locator": "Table 2 manuscript p.26",
+      "aggregation": "mean of 90 surveyed gher farms, already per hectare",
+      "conversion": "No numeric conversion; area_ha set to 1 to preserve MJ ha^-1."
+    },
+    "flow_records": {
+      "rows": 1,
+      "source_doi": "10.3390/agriculture14122133",
+      "source_locator": "Section 2.1 Methods",
+      "aggregation": "reported TR treatment management rate",
+      "conversion": "20 kg fertilizer plot^-1 x 0.15 N = 3 kg N per 0.02 ha = 150 kg N ha^-1."
+    }
+  }
+}
